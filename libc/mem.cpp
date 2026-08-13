@@ -12,3 +12,21 @@ void set_pamet(const uint8_t *cil, const uint8_t hodnota, const uint32_t pocet_b
 			*ukazatel++ = hodnota;
 	}
 }
+
+uint32_t adresa_volne_pameti = 0x1000;
+
+uint32_t kmalloc(const uint32_t velikost, const bool zarovnat, uint32_t *fyzicka_adresa) {
+	uint8_t pocet_stran = std::ceil(float(velikost / 0x1000));
+
+	if (zarovnat == 1 && (adresa_volne_pameti & 0xFFFFF000)) {
+		adresa_volne_pameti &= 0xFFFFF000;
+		adresa_volne_pameti += pocet_stran * 0x1000; // page size
+	}
+
+	if (fyzicka_adresa) { *fyzicka_adresa = adresa_volne_pameti;}
+
+	uint32_t ptr_na_data = adresa_volne_pameti;
+	adresa_volne_pameti += velikost;
+
+	return ptr_na_data;
+}

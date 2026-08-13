@@ -35,6 +35,20 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		kprint(itoa(cas));
 		kprint(" ms");
 	}
+	else if (strcmp(prikaz, "page") == 0) {
+		uint32_t fyzicka_adresa;
+		uint32_t page = kmalloc(1000, 1, &fyzicka_adresa);
+
+		char page_str[16] = "";
+		page_str = hex2a(page);
+		char fyzicka_adresa_str[16] = "";
+		fyzicka_adresa_str = hex2a(fyzicka_adresa);
+		kprint("Page: ");
+		kprint(page_str);
+		kprint(", fyzicka_adresa: ");
+		kprint(fyzicka_adresa_str);
+		kprint('\n');
+	}
 	else {
 		kprint("prikaz, ktery jste zadal: ");
 		kprint(prikaz);

@@ -143,8 +143,8 @@ char* str_rev(char string[]) {
 	return string;
 }
 
-int strlen(const char string[]) {
-	int delka = 0;
+uint8_t strlen(const char string[]) {
+	uint8_t delka = 0;
 	while (string[delka] != '\0') {
 		delka++;
 	}
@@ -153,14 +153,14 @@ int strlen(const char string[]) {
 }
 
 // vraci 0 pokud jsou stringy  stejne, >0 znamena ze nejsou
-int strcmp(const char string1[], const char string2[]) {
+uint8_t strcmp(const char string1[], const char string2[]) {
 	uint8_t i = 0;
 	for (; string1[i] == string2[i]; i++) {
 		if (string1[i] == '\0') {
 			return 0;
 		}
 	}
-	return string1[i] - string2[i];
+	return i;
 }
 
 char* push_back_ch(char string[], const char ch) {

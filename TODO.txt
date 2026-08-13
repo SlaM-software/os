@@ -7,3 +7,5 @@
 4. udelat pole ukazatelu na funkce sc_zkratka pro ctrl
 
 5. po implementaci malloc() pridat if do mem.cpp pro overlaping bloky pameti
+
+6. opravit magicnum v mem.cpp (vypocitat behem linkovani)
