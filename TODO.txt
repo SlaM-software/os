@@ -1,0 +1,9 @@
+1. po implementaci stringu fixnout cpu/timer.cpp (a cpu/timer.h)
+
+2. overload funkce kprint (atd.) i pro char a string
+
+3. mod_klavesy bitmap misto uint8_t
+
+4. udelat pole ukazatelu na funkce sc_zkratka pro ctrl
+
+5. po implementaci malloc() pridat if do mem.cpp pro overlaping bloky pameti
