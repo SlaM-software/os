@@ -1,11 +1,13 @@
-1. po implementaci stringu fixnout cpu/timer.cpp (a cpu/timer.h)
+- udelat linker script na nacitani promenych do RAM
 
-2. overload funkce kprint (atd.) i pro char a string
+- po implementaci stringu fixnout cpu/timer.cpp (a cpu/timer.h)
 
-3. mod_klavesy bitmap misto uint8_t
+- overload funkce kprint (atd.) i pro char a string
 
-4. udelat pole ukazatelu na funkce sc_zkratka pro ctrl
+- mod_klavesy bitmap misto uint8_t
 
-5. po implementaci malloc() pridat if do mem.cpp pro overlaping bloky pameti
+- udelat pole ukazatelu na funkce sc_zkratka pro ctrl
 
-6. opravit magicnum v mem.cpp (vypocitat behem linkovani)
+- po implementaci malloc() pridat if do mem.cpp pro overlaping bloky pameti
+
+- opravit magicnum v mem.cpp (vypocitat behem linkovani)

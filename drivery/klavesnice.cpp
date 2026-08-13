@@ -8,7 +8,7 @@ static void klavesnice_callback(registry_t registry) {
 	uint8_t scancode = port_byte_in(0x60);
 
 //	kprint_at("   ", 4, 73);
-//	kprint_at(itoa(scancode), 4, 73);
+//	kprint_at(i2a(scancode), 4, 73);
 //	if (scancode >= POCET_KLAVES) { return;}
 	if (scancode == BACKSPACE_SC) {
 		if (strlen(input_buffer) > 0) {
@@ -58,7 +58,7 @@ static void klavesnice_callback(registry_t registry) {
 	}
 	else if (scancode < 0x80) {
 		kprint("scancode: ");
-		kprint(itoa(scancode));
+		kprint(i2a(scancode));
 		kprint("\n");
 	}
 

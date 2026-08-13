@@ -53,7 +53,7 @@ uint8_t std::strlen(const char str[]) {
 	return delka;
 }
 
-char* itoa(const int cislo_vstup, char string[]) {
+char* i2a(const int cislo_vstup, char string[]) {
 	int i = 0, cislo;
 
 	if (cislo_vstup < 0) {
@@ -76,7 +76,7 @@ char* itoa(const int cislo_vstup, char string[]) {
 	return string;
 }
 
-char* bin_toa(const uint8_t cislo_vstup, char string[]) {
+char* bin2a(const uint8_t cislo_vstup, char string[]) {
 	uint8_t cislo = cislo_vstup, i = 0;
 	do {
 		string[i++] = (cislo % 2) + '0'; // '0' == 48
@@ -92,7 +92,7 @@ char* bin_toa(const uint8_t cislo_vstup, char string[]) {
 	return string;
 }
 
-char* hex_toa(const uint8_t cislo_vstup, char string[]) {
+char* hex2a(const uint8_t cislo_vstup, char string[]) {
 	uint8_t cislo = cislo_vstup, cislice, i = 0;
 	do {
 		cislice = cislo % 16;
@@ -109,7 +109,7 @@ char* hex_toa(const uint8_t cislo_vstup, char string[]) {
 	return string;
 }
 
-int atoi(const char string[], int cislo) {
+int a2i(const char string[], int cislo) {
 	uint8_t i = 0;
 	if (string[0] == '-') {
 		i++;
@@ -120,7 +120,7 @@ int atoi(const char string[], int cislo) {
 			cislo += (string[i] -48);
 		}
 		else {
-			kprint("chyba! invalidni znak pri atoi\n");
+			kprint("chyba! invalidni znak pri a2i\n");
 		}
 	}
 
@@ -128,9 +128,6 @@ int atoi(const char string[], int cislo) {
 
 	return cislo;
 }
-
-/*char* hextoa(const int cislo, char string[]) {
-} */
 
 char* str_rev(char string[]) {
 	char ch;

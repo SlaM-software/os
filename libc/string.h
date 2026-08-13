@@ -39,10 +39,10 @@ namespace std {
 	uint8_t strlen(const char string[]);
 }
 
-char* itoa(const int cislo_vstup, char string[] = {});
-char* bin_toa(const uint8_t cislo_vstup, char string[] = {});
-char* hex_toa(const uint8_t cislo_vstup, char string[] = {});
-int atoi(const char string[], int cislo = 0);
+char* i2a(const int cislo_vstup, char string[] = {});
+char* bin2a(const uint8_t cislo_vstup, char string[] = {});
+char* hex2a(const uint8_t cislo_vstup, char string[] = {});
+int a2i(const char string[], int cislo = 0);
 char* str_rev(char string[] = {});
 uint8_t strlen(const char string[]);
 uint8_t strcmp(const char string1[], const char string2[]);

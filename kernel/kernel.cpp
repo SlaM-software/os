@@ -27,21 +27,21 @@ void uzivatelsky_prikaz(char prikaz[]) {
 	}
 	else if (strcmp(prikaz, "print") == 0) {
 		kprint("\n");
-		kprint(hex_toa(hex));
+		kprint(hex2a(hex));
 		kprint("\n");
 	}
 	else if (strcmp(prikaz, "cas") == 0) {
 		kprint("runtime: ");
-		kprint(itoa(cas));
+		kprint(i2a(cas));
 		kprint(" ms");
 	}
 	else if (strcmp(prikaz, "page") == 0) {
 		uint32_t fyzicka_adresa;
 		uint32_t page = kmalloc(1000, 1, &fyzicka_adresa);
 
-		char page_str[16] = "";
+		char* page_str = {};
 		page_str = hex2a(page);
-		char fyzicka_adresa_str[16] = "";
+		char* fyzicka_adresa_str = {};
 		fyzicka_adresa_str = hex2a(fyzicka_adresa);
 		kprint("Page: ");
 		kprint(page_str);
