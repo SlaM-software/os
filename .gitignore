@@ -1,0 +1,8 @@
+obj/*.obj
+bin/*.bin
+rozlozeny_kod/
+elf/
+testy/
+zaloha/
+
+Makefile.bak
