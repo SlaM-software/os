@@ -1,8 +1,10 @@
-obj/*.obj
-bin/*.bin
+obj/
+bin/
 rozlozeny_kod/
 elf/
 testy/
 zaloha/
+
+*.obj
 
 Makefile.bak
