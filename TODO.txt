@@ -15,3 +15,5 @@
 - opravit magicnum v mem.cpp (vypocitat behem linkovani)
 
 - filesystem API
+
+- loop zavislosti uzivatesky_prikaz.h -> zpracovani_vstupu.h -> uzivatelsky_prikaz.h

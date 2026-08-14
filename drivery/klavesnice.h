@@ -9,8 +9,7 @@
 #include "../libc/string.h"
 #include "../libc/unused.h"
 #include "../kernel/kernel.h"
-
-extern uint8_t mod_klavesy;
+#include "../libc/zpracovani_vstupu.h"
 
 void init_klavesnici();
 const char* sc2a(uint8_t scancode);

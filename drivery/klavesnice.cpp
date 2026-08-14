@@ -1,16 +1,10 @@
 #include "../drivery/klavesnice.h"
 
-static char input_buffer[256] = {};
-uint8_t mod_klavesy = 0;
-
 static void klavesnice_callback(registry_t registry) {
 	// PIC zanecha scancode na portu 0x60
-	uint8_t scancode = port_byte_in(0x60);
+	zpracovat_vstup(port_byte_in(0x60));
 
-//	kprint_at("   ", 4, 73);
-//	kprint_at(i2a(scancode), 4, 73);
-//	if (scancode >= POCET_KLAVES) { return;}
-	if (scancode == BACKSPACE_SC) {
+/*	if (scancode == BACKSPACE_SC) {
 		if (strlen(input_buffer) > 0) {
 			backspace_str(input_buffer);
 			kprint_backspace();
@@ -37,12 +31,6 @@ static void klavesnice_callback(registry_t registry) {
 	else if (scancode == LALT +0x80) { mod_klavesy &= ~8;}
 	else if (scancode == SUPER +0x80) { mod_klavesy &= ~64;}
 
-	else if ((mod_klavesy & 1) == 1) {
-		if (sc_ascii[scancode] == 'd') {
-			exit(1);
-		}
-	}
-
 	else if (scancode < POCET_KLAVES) {
 		char znak;
 		if (mod_klavesy == 2) {
@@ -63,7 +51,7 @@ static void klavesnice_callback(registry_t registry) {
 	}
 
 //	kprint_at("modk: ", 3, 67);
-//	kprint_at(bin_toa(mod_klavesy), 3, 72);
+//	kprint_at(bin_toa(mod_klavesy), 3, 72); */
 
 	UNUSED(registry);
 }

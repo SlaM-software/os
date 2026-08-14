@@ -3,13 +3,13 @@
 #define POCET_KLAVES 58
 #define BACKSPACE_SC 0x0E
 #define ENTER_SC 0x1C
-#define LCTRL 0x1D
-#define LSHIFT 0x2A
-#define RSHIFT 0x36
-#define LALT 0x38
-#define CAPSLCK 0x3A
-#define NUMLCK 0x45
-#define SUPER 0x5B
+#define L_CTRL_SC 0x1D
+#define L_SHIFT_SC 0x2A
+#define R_SHIFT_SC 0x36
+#define L_ALT_SC 0x38
+#define CAPSLCK_SC 0x3A
+#define NUMLCK_SC 0x45
+#define SUPER_SC 0x5B
 
 
 extern const char *sc_jmeno[POCET_KLAVES];

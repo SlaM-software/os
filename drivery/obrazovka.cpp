@@ -45,7 +45,17 @@ sint16_t kprint_at(const char ch, sint8_t radek, sint8_t sloupec, const uint8_t 
 		sloupec = get_offset_sloupec(offset);
 	}
 
-	offset = print_char(ch, radek, sloupec, (((atribut_h << 4) & 0xff) | atribut_l));
+	if (ch == '\b') {
+		if (offset > 1) {
+			offset -= 2;
+			sint8_t radek = get_offset_radek(offset);
+			sint8_t sloupec = get_offset_sloupec(offset);
+			print_char(' ', radek, sloupec);
+		}
+	}
+	else {
+		offset = print_char(ch, radek, sloupec, (((atribut_h << 4) & 0xff) | atribut_l));
+	}
 
 	return offset;
 }
@@ -60,7 +70,7 @@ void kprint(const char ch, const uint8_t atribut_l, const uint8_t atribut_h) {
 	set_kurzor_offset(offset);
 }
 
-void kprint_backspace() {
+/* void kprint_backspace() {
 	sint16_t offset = get_kurzor_offset();
 	if (offset > 1) {
 		offset -= 2;
@@ -69,7 +79,7 @@ void kprint_backspace() {
 		print_char(' ', radek, sloupec);
 		set_kurzor_offset(offset);
 	}
-}
+} */
 
 /*
 	Private kernel funkce

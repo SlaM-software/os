@@ -47,4 +47,5 @@ char* str_rev(char string[] = {});
 uint8_t strlen(const char string[]);
 uint8_t strcmp(const char string1[], const char string2[]);
 char* push_back_ch(char string[], const char ch);
-char* backspace_str(char string[]);
+char* pop_back_str(char string[]);
+char* str_set(const char set_str[], char org_str[]);

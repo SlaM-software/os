@@ -8,7 +8,7 @@ const char CHYBA_CHAR = '\0';
 
 void std::string::set(const char str_set[]) {
 	delka = 0;
-	for (; str_set[delka] != '\0'; delka++) {
+	for (; str_set[delka] != '\0' && delka < STRING_MAX_SIZE -1; delka++) {
 		c_str[delka] = str_set[delka];
 	}
 	c_str[delka] = '\0';
@@ -168,9 +168,19 @@ char* push_back_ch(char string[], const char ch) {
 	return string;
 }
 
-char* backspace_str(char string[]) {
+char* pop_back_str(char string[]) {
 	const uint8_t delka = std::strlen(string);
 	string[delka-1] = '\0';
 
 	return string;
+}
+
+char* str_set(const char set_str[], char org_str[]) {
+	uint8_t delka = 0;
+	for (; set_str[delka] != '\0' && delka < STRING_MAX_SIZE -1; delka++) {
+		org_str[delka] = set_str[delka];
+	}
+	org_str[delka] = '\0';
+
+	return org_str;
 }

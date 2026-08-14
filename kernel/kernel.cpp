@@ -16,9 +16,9 @@ extern "C" void kernel_main() {
 	kprint(string.str());
 	kprint("\n"); */
 }
-
+/*
 void uzivatelsky_prikaz(char prikaz[]) {
-	bezici_prikaz = 1;
+	input_mody |= 1;
 	if (strcmp(prikaz, "end") == 0 || strcmp(prikaz, "\\q") == 0) {
 //		kprint("Zastavuji processor.", BARVA_MODRA, BARVA_ZELENA);
 		exit(1);
@@ -55,5 +55,6 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		kprint(prikaz);
 	}
 	kprint("\n> ");
-	bezici_prikaz = 0;
+	input_mody &= ~1;
 }
+*/

@@ -95,4 +95,4 @@ extern "C" {
 }
 
 typedef void (*isr_t)(registry_t);
-void registr_interrupt_handler(uint8_t n, isr_t handler);
+void registrovat_interrupt_handler(uint8_t n, isr_t handler);

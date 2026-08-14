@@ -1,8 +1,11 @@
 #pragma once
 
 #include "../libc/string.h"
+#include "../drivery/rozlozeni_klaves.h"
+#include "../kernel/uzivatelsky_prikaz.h"
 
-extern static uint8_t input_mody;
+extern uint8_t mod_klavesy;
+extern uint8_t input_mody;
 /* bity (od zadu):
  *	1: bezici prikaz
  *	2: bezici cin
@@ -13,6 +16,6 @@ extern static uint8_t input_mody;
  *
  *	}
  */
-extern static char input_buffer[MAX_STRING_SIZE];
+extern char input_buffer[STRING_MAX_SIZE];
 
-void zpracovat_vstup(const char ch);
+void zpracovat_vstup(const uint8_t scancode);

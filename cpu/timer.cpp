@@ -19,7 +19,7 @@ static void timer_callback(registry_t registry) {
 void init_timer(uint32_t frekvence_Hz) {
 	tick_ms = 1000 / frekvence_Hz;
 
-	registr_interrupt_handler(IRQ0, timer_callback);
+	registrovat_interrupt_handler(IRQ0, timer_callback);
 
 	// ziskat programmable interval timer (PIT) hodnotu: hardware ma konstantnich 11931816666 Hz
 	uint32_t delitel = 1193181 / frekvence_Hz;

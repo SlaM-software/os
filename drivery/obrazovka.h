@@ -27,4 +27,3 @@ sint16_t kprint_at(const char *zprava, sint8_t radek, sint8_t sloupec, const uin
 sint16_t kprint_at(const char ch, sint8_t radek, sint8_t sloupec, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
 void kprint(const char *zprava, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
 void kprint(const char ch, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
-void kprint_backspace();
