@@ -2,6 +2,8 @@
 
 - udelat linker script na nacitani promenych do RAM
 
+- v drivery/obrazovka.h pouzivst jen offset misto radku a sloupcu tam, kde to neni nutne
+
 - po implementaci stringu fixnout cpu/timer.cpp (a cpu/timer.h)
 
 - overload funkce kprint (atd.) i pro char a string
