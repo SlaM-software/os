@@ -1,0 +1,14 @@
+#include "../libc/math.h"
+
+namespace std {
+	int ceil(float float_cislo) {
+		int cislo = static_cast<int>(float_cislo);
+		if (float_cislo == cislo) {
+			return cislo;
+		}
+		cislo++;
+		float_cislo = cislo;
+
+		return cislo;
+	}
+}
