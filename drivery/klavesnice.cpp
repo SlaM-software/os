@@ -69,5 +69,5 @@ static void klavesnice_callback(registry_t registry) {
 }
 
 void init_klavesnici() {
-	registr_interrupt_handler(IRQ1, klavesnice_callback);
+	registrovat_interrupt_handler(IRQ1, klavesnice_callback);
 }

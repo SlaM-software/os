@@ -1,3 +1,5 @@
+- opravit argumenty u push_back_ch()
+
 - udelat linker script na nacitani promenych do RAM
 
 - po implementaci stringu fixnout cpu/timer.cpp (a cpu/timer.h)
@@ -11,3 +13,5 @@
 - po implementaci malloc() pridat if do mem.cpp pro overlaping bloky pameti
 
 - opravit magicnum v mem.cpp (vypocitat behem linkovani)
+
+- filesystem API

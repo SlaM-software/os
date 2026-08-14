@@ -128,7 +128,7 @@ void isr_handler(registry_t registry) {
 	kprint("\n");
 }
 
-void registr_interrupt_handler(uint8_t n, isr_t handler) {
+void registrovat_interrupt_handler(uint8_t n, isr_t handler) {
 	interrupt_handlers[n] = handler;
 }
 
