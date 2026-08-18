@@ -10,7 +10,7 @@
 #define CAPSLCK_SC 0x3A
 #define NUMLCK_SC 0x45
 #define SUPER_SC 0x5B
-
+#define TAB_SC 0xF
 
 extern const char *sc_jmeno[POCET_KLAVES];
 extern const char sc_ascii[POCET_KLAVES];

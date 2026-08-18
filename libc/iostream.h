@@ -2,7 +2,7 @@
 
 #include "../drivery/obrazovka.h"
 #include "../libc/string.h"
-#include "../libc/zpracovani_vstupu.h"
+#include "../kernel/zpracovani_vstupu.h"
 
 namespace std {
 	const char endl = '\n';

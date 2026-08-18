@@ -7,7 +7,7 @@
 #include "../cpu/timer.h"
 #include "../cpu/isr.h"
 #include "../libc/string.h"
-#include "../libc/zpracovani_vstupu.h"
+#include "../kernel/zpracovani_vstupu.h"
 #include "../kernel/uzivatelsky_prikaz.h"
 */
 

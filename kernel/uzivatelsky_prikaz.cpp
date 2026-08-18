@@ -1,5 +1,7 @@
 #include "../kernel/uzivatelsky_prikaz.h"
 
+extern uint32_t _kernel_end;
+
 void uzivatelsky_prikaz(char prikaz[]) {
 	input_mody |= 1;
 	if (strcmp(prikaz, "end") == 0 || strcmp(prikaz, "\\q") == 0) {
@@ -15,8 +17,11 @@ void uzivatelsky_prikaz(char prikaz[]) {
 	}
 	else if (strcmp(prikaz, "page") == 0) {
 		uint32_t fyzicka_adresa;
-		uint32_t page = kmalloc(1000, 1, &fyzicka_adresa);
+		uint32_t page = kmalloc(0x1000, 1, &fyzicka_adresa);
 
+		kprint("_kernel_end: ");
+		kprint(hex2a((uint32_t)&_kernel_end));
+		kprint('\n');
 		kprint("Page: ");
 		kprint(hex2a(page));
 		kprint(", fyzicka adresa: ");

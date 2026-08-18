@@ -92,8 +92,7 @@ char* bin2a(const uint8_t cislo_vstup, char string[]) {
 	return string;
 }
 
-char* hex2a(const uint8_t cislo_vstup, char string[]) {
-	uint8_t cislo = cislo_vstup, cislice, i = 0;
+/* char* hex2a(uint8_t cislo, char string[]) {
 	do {
 		cislice = cislo % 16;
 		if (cislice < 10) {
@@ -105,9 +104,7 @@ char* hex2a(const uint8_t cislo_vstup, char string[]) {
 
 	string[i] = '\0';
 	string = str_rev(string);
-
-	return string;
-}
+} */
 
 int a2i(const char string[], int cislo) {
 	uint8_t i = 0;
@@ -150,14 +147,14 @@ uint8_t strlen(const char string[]) {
 }
 
 // vraci 0 pokud jsou stringy  stejne, >0 znamena ze nejsou
-uint8_t strcmp(const char string1[], const char string2[]) {
+sint8_t strcmp(const char string1[], const char string2[]) {
 	uint8_t i = 0;
 	for (; string1[i] == string2[i]; i++) {
 		if (string1[i] == '\0') {
 			return 0;
 		}
 	}
-	return i;
+	return string1[i] - string2[i];
 }
 
 char* push_back_ch(char string[], const char ch) {

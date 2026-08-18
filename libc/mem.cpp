@@ -17,11 +17,10 @@ void set_pamet(const uint8_t *cil, const uint8_t hodnota, const uint32_t pocet_b
 }
 
 uint32_t kmalloc(const uint32_t velikost, const bool zarovnat, uint32_t *fyzicka_adresa) {
-	uint8_t pocet_stran = std::ceil(float(velikost / PAGE_SIZE));
+	if (adresa_volne_pameti == 0) { adresa_volne_pameti = (uint32_t)&_kernel_end;}
 
-	if (zarovnat == 1 && (adresa_volne_pameti & 0xFFFFF000)) {
-		adresa_volne_pameti &= 0xFFFFF000;
-		adresa_volne_pameti += pocet_stran * PAGE_SIZE; // page size
+	if (zarovnat == 1) {
+		adresa_volne_pameti = (adresa_volne_pameti +PAGE_SIZE -1) & ~(PAGE_SIZE -1);
 	}
 
 	if (fyzicka_adresa) { *fyzicka_adresa = adresa_volne_pameti;}

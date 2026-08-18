@@ -4,6 +4,7 @@
 #include "../drivery/obrazovka.h"
 
 #define STRING_MAX_SIZE 256
+static const char* hex_abeceda = "0123456789ABCDEF";
 extern const char CHYBA_CHAR;
 
 namespace std {
@@ -41,11 +42,23 @@ namespace std {
 
 char* i2a(const int cislo_vstup, char string[] = {});
 char* bin2a(const uint8_t cislo_vstup, char string[] = {});
-char* hex2a(const uint8_t cislo_vstup, char string[] = {});
 int a2i(const char string[], int cislo = 0);
 char* str_rev(char string[] = {});
 uint8_t strlen(const char string[]);
-uint8_t strcmp(const char string1[], const char string2[]);
+sint8_t strcmp(const char string1[], const char string2[]);
 char* push_back_ch(char string[], const char ch);
 char* pop_back_str(char string[]);
 char* str_set(const char set_str[], char org_str[]);
+
+template<typename T> char* hex2a(T cislo, char string[] = {}) {
+	const uint8_t sirka = sizeof(T) *2;
+
+	for (uint8_t i = sirka; i > 0;) {
+		i--;
+		string[i] = hex_abeceda[cislo & 0xF];
+		cislo >>= 4;
+	}
+
+	string[sirka] = '\0';
+	return string;
+}

@@ -70,16 +70,29 @@ void kprint(const char ch, const uint8_t atribut_l, const uint8_t atribut_h) {
 	set_kurzor_offset(offset);
 }
 
-/* void kprint_backspace() {
-	sint16_t offset = get_kurzor_offset();
-	if (offset > 1) {
-		offset -= 2;
-		sint8_t radek = get_offset_radek(offset);
-		sint8_t sloupec = get_offset_sloupec(offset);
-		print_char(' ', radek, sloupec);
-		set_kurzor_offset(offset);
+sint16_t kerase_back_at(uint8_t pocet_znaku, sint8_t radek, sint8_t sloupec) {
+//	uint8_t *obrazovka = VIDEO_ADDRESS;
+	sint16_t offset;
+
+	if (radek < 0 || sloupec < 0) {
+		offset = get_kurzor_offset();
 	}
-} */
+	if (offset > pocet_znaku) {
+		for (; pocet_znaku > 0; pocet_znaku--) {
+			offset -= 2;
+			radek = get_offset_radek(offset);
+			sloupec = get_offset_sloupec(offset);
+			print_char(' ', radek, sloupec);
+/*			offset--;
+			obrazovka[offset] = BARVA_VYCHOZI;
+			offset--;
+			obrazovka[offset] = ' '; */
+		}
+	}
+	set_kurzor_offset(offset);
+
+	return offset;
+}
 
 /*
 	Private kernel funkce
