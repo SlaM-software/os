@@ -8,7 +8,7 @@
 
 - overload funkce kprint (atd.) i pro char a string
 
-- mod_klavesy bitmap misto uint8_t
+- mod_klavesy bitset misto uint8_t
 
 - udelat pole ukazatelu na funkce sc_zkratka pro ctrl
 
