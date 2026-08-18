@@ -39,11 +39,11 @@ os-image.bin: bootsect.bin kernel.bin
 # '--oformat binary' deletes all symbols as a collateral, so we don't need
 # to 'strip' them manually on this case
 kernel.bin: kernel_entry.o ${OBJ}
-	i386-elf-ld -o bin/$@ -Ttext 0x1000 $(addprefix obj/,$^) --oformat binary
+	i386-elf-ld -o bin/$@ -T ld/linker.ld $(addprefix obj/,$^) --oformat binary
 
 # Used for debugging purposes
 kernel.elf: kernel_entry.o ${OBJ}
-	i386-elf-ld -o elf/$@ -Ttext 0x1000 $(addprefix obj/,$(notdir $^))
+	i386-elf-ld -o elf/$@ -T ld/linker.ld $(addprefix obj/,$(notdir $^))
 
 # Open the connection to qemu and load our kernel-object file with symbols
 d: os-image.bin kernel.elf

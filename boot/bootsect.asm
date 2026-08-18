@@ -32,7 +32,7 @@ load_kernel:
 	call print16
 
 	mov bx, KERNEL_OFFSET
-	mov dh, 0xE ; == 15
+	mov dh, 0x20 ; == 32 sektoru
 	mov dl, [BOOT_DRIVE]
 	call disk_load
 	ret

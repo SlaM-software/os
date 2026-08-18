@@ -1,5 +1,8 @@
 #include "../libc/mem.h"
 
+extern uint32_t _kernel_end;
+uint32_t adresa_volne_pameti = (uint32_t)&_kernel_end;
+
 void copy_pamet(const uint8_t *zdroj, uint8_t *cil, const uint32_t pocet_bajtu) {
 	for (uint32_t i = 0; i < pocet_bajtu; i++) {
 		*(cil + i) = *(zdroj + i);
@@ -13,14 +16,12 @@ void set_pamet(const uint8_t *cil, const uint8_t hodnota, const uint32_t pocet_b
 	}
 }
 
-uint32_t adresa_volne_pameti = 0x1000;
-
 uint32_t kmalloc(const uint32_t velikost, const bool zarovnat, uint32_t *fyzicka_adresa) {
-	uint8_t pocet_stran = std::ceil(float(velikost / 0x1000));
+	uint8_t pocet_stran = std::ceil(float(velikost / PAGE_SIZE));
 
 	if (zarovnat == 1 && (adresa_volne_pameti & 0xFFFFF000)) {
 		adresa_volne_pameti &= 0xFFFFF000;
-		adresa_volne_pameti += pocet_stran * 0x1000; // page size
+		adresa_volne_pameti += pocet_stran * PAGE_SIZE; // page size
 	}
 
 	if (fyzicka_adresa) { *fyzicka_adresa = adresa_volne_pameti;}
