@@ -1,14 +1,23 @@
 #include "../kernel/zpracovani_vstupu.h"
 
-#include "../libc/string.h" // TODO
+#include "../stdlib/string.h" // TODO
 
 uint8_t mod_klavesy = 0;
 uint8_t input_mody = 0;
 char input_buffer[STRING_MAX_SIZE] = {};
 
-void zpracovat_vstup(const uint8_t scancode) {
-	kprint_at("sc:     ", 3, 70);
-	kprint_at(hex2a(scancode), 3, 74);
+/* void zpracovat_vstup(const uint8_t scancode) {
+	if (scancode == 0xE0) {
+		input_mody |= 128;
+		return;
+	}
+	if (scancode < 0x80) {
+		kprint_at("sc:     ", 3, 70);
+		kprint_at(hex2a(scancode), 3, 74);
+	}
+} */
+
+void zpracovat_vstup_normalni(const uint8_t scancode) {
 	if (scancode >= 0x80) {
 			 if (scancode == L_CTRL_SC	+0x80) { mod_klavesy &=  ~1;}
 		else if (scancode == L_SHIFT_SC	+0x80) { mod_klavesy &=  ~2;}
@@ -32,7 +41,7 @@ void zpracovat_vstup(const uint8_t scancode) {
 	else if (scancode == BACKSPACE_SC) {
 		if (strlen(input_buffer) > 0) {
 			if (mod_klavesy & 1) {
-				sint16_t i = strlen(input_buffer) -1;
+				int16_t i = strlen(input_buffer) -1;
 				while (input_buffer[i] != ' ' && i > 0) {
 					i--;
 				}
@@ -71,4 +80,28 @@ void zpracovat_vstup(const uint8_t scancode) {
 			kprint(ch);
 		}
 	}
+}
+
+void zpracovat_vstup_extended(const uint8_t scancode) {
+	if (scancode == 0x50) {
+		kprint("DOLU");
+	}
+	return;
+}
+
+void zpracovat_vstup(const uint8_t scancode) {
+	if (scancode == 0xE0) {
+		input_mody |= 8;
+		return;
+	}
+	if (scancode < 0x80) {
+		kprint_at("sc:     ", 3, 70);
+		kprint_at(hex2a(scancode), 3, 74);
+	}
+	if (input_mody & 8) {
+		input_mody &= ~8;
+		zpracovat_vstup_extended(scancode);
+		return;
+	}
+	zpracovat_vstup_normalni(scancode);
 }

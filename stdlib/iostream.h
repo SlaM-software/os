@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../drivery/obrazovka.h"
-#include "../libc/string.h"
+#include "../stdlib/string.h"
 #include "../kernel/zpracovani_vstupu.h"
 
 namespace std {

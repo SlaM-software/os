@@ -123,9 +123,9 @@ void isr_handler(registry_t registry) {
 	char string[3];
 	i2a(registry.int_no, string);
 	kprint(string);
-	kprint("\n");
+	kprint('\n');
 	kprint(vyjimky_zpravy[registry.int_no]);
-	kprint("\n");
+	kprint('\n');
 }
 
 void registrovat_interrupt_handler(uint8_t n, isr_t handler) {

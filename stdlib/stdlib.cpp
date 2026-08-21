@@ -1,4 +1,4 @@
-#include "../libc/stdlib.h"
+#include "../stdlib/stdlib.h"
 
 void exit(const bool print_exit) {
 //	volatile uint8_t* vga = (uint8_t*)0xb8000;

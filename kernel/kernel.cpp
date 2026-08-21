@@ -2,20 +2,23 @@
 
 const uint8_t hex = 0x3a;
 
+char str[] = "napiste neco a kernel to zpracuje.\nnapiste \"end\" pro zastaveni prcesoru.\n> ";
+
 extern "C" void kernel_main() {
 	clear_obrazovky();
 
 	isr_install();
 	irq_install();
 
-	kprint("napiste neco a kernel to zpracuje.\nnapiste \"end\" pro zastaveni procesoru.\n> ");
+	kprint(str);
 
 /*	kprint(string.str());
-	kprint("\n");
+	kprint('\n');
 	string.push_back('1');
 	kprint(string.str());
-	kprint("\n"); */
+	kprint('\n'); */
 }
+
 /*
 void uzivatelsky_prikaz(char prikaz[]) {
 	input_mody |= 1;
@@ -27,9 +30,9 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		kprint("test");
 	}
 	else if (strcmp(prikaz, "print") == 0) {
-		kprint("\n");
+		kprint('\n');
 		kprint(hex2a(hex));
-		kprint("\n");
+		kprint('\n');
 	}
 	else if (strcmp(prikaz, "cas") == 0) {
 		kprint("runtime: ");

@@ -1,4 +1,4 @@
-#include "../libc/mem.h"
+#include "../stdlib/mem.h"
 
 extern uint32_t _kernel_end;
 uint32_t adresa_volne_pameti = (uint32_t)&_kernel_end;

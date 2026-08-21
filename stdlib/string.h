@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../libc/int.h"
+#include "../stdlib/int.h"
 #include "../drivery/obrazovka.h"
 
 #define STRING_MAX_SIZE 256
@@ -45,7 +45,7 @@ char* bin2a(const uint8_t cislo_vstup, char string[] = {});
 int a2i(const char string[], int cislo = 0);
 char* str_rev(char string[] = {});
 uint8_t strlen(const char string[]);
-sint8_t strcmp(const char string1[], const char string2[]);
+int8_t strcmp(const char string1[], const char string2[]);
 char* push_back_ch(char string[], const char ch);
 char* pop_back_str(char string[]);
 char* str_set(const char set_str[], char org_str[]);

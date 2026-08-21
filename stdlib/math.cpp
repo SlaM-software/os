@@ -1,4 +1,4 @@
-#include "../libc/math.h"
+#include "../stdlib/math.h"
 
 namespace std {
 	int ceil(float float_cislo) {

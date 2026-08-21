@@ -1,7 +1,6 @@
 #pragma once
 
-#include "../libc/int.h"
-#include "../libc/math.h"
+#include "../stdlib/int.h"
 
 #define PAGE_SIZE 0x1000
 

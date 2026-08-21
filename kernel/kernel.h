@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../libc/stdlib.h"
+#include "../stdlib/stdlib.h"
 #include "../drivery/obrazovka.h"
 #include "../drivery/klavesnice.h"
 /*

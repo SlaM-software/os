@@ -2,7 +2,7 @@
 
 #include "../cpu/idt.h"
 #include "../drivery/obrazovka.h"
-#include "../libc/string.h"
+#include "../stdlib/string.h"
 #include "../cpu/porty.h"
 #include "../cpu/timer.h"
 #include "../drivery/klavesnice.h"

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "../cpu/porty.h"
-#include "../libc/mem.h"
-#include "../libc/int.h"
+#include "../stdlib/mem.h"
+#include "../stdlib/int.h"
 
 #define VIDEO_ADDRESS ((uint8_t*)0xb8000)
 #define MAX_RADKU 25 // 25
@@ -23,8 +23,8 @@
 
 /* Public kernel funkce */
 void clear_obrazovky();
-sint16_t kprint_at(const char *zprava, sint8_t radek, sint8_t sloupec, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
-sint16_t kprint_at(const char ch, sint8_t radek, sint8_t sloupec, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
+int16_t kprint_at(const char *zprava, int8_t radek, int8_t sloupec, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
+int16_t kprint_at(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
 void kprint(const char *zprava, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
 void kprint(const char ch, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
-sint16_t kerase_back_at(const uint8_t pocet_znaku, sint8_t radek, sint8_t sloupec);
+int16_t kerase_back_at(const uint8_t pocet_znaku, int8_t radek, int8_t sloupec);

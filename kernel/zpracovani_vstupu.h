@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../libc/string.h"
+#include "../stdlib/string.h"
 #include "../drivery/rozlozeni_klaves.h"
 #include "../kernel/uzivatelsky_prikaz.h"
 
@@ -10,8 +10,8 @@ extern uint8_t input_mody;
  *	1: bezici prikaz
  *	2: bezici cin
  *	3: pole pro heslo
+ *	4: extended klavesnice
  *	rezervováno {
- *
  *
  *
  *	}

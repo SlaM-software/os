@@ -1,9 +1,9 @@
 #pragma once
 
-#include "../libc/string.h"
+#include "../stdlib/string.h"
 #include "../drivery/obrazovka.h"
 #include "../cpu/isr.h"
-#include "../libc/unused.h"
+#include "../stdlib/unused.h"
 
 extern volatile uint64_t cas;
 

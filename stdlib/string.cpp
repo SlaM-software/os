@@ -1,4 +1,4 @@
-#include "../libc/string.h"
+#include "../stdlib/string.h"
 
 /* char* std::string::str() {
 	return string;
@@ -147,7 +147,7 @@ uint8_t strlen(const char string[]) {
 }
 
 // vraci 0 pokud jsou stringy  stejne, >0 znamena ze nejsou
-sint8_t strcmp(const char string1[], const char string2[]) {
+int8_t strcmp(const char string1[], const char string2[]) {
 	uint8_t i = 0;
 	for (; string1[i] == string2[i]; i++) {
 		if (string1[i] == '\0') {

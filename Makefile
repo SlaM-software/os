@@ -4,13 +4,13 @@
 
 vpath %.asm boot kernel cpu
 vpath %.bin bin
-vpath %.c kernel drivery cpu libc
-vpath %.cpp kernel drivery cpu libc
+vpath %.c kernel drivery cpu stdlib
+vpath %.cpp kernel drivery cpu stdlib
 vpath %.o obj
 
 ASM_SOURCES = $(wildcard kernel/*.asm drivery/*.asm cpu/*.asm)
-C_SOURCES = $(wildcard kernel/*.c drivery/*.c cpu/*.c libc/*.c)
-CXX_SOURCES = $(wildcard kernel/*.cpp drivery/*.cpp cpu/*.cpp libc/*.cpp)
+C_SOURCES = $(wildcard kernel/*.c drivery/*.c cpu/*.c stdlib/*.c)
+CXX_SOURCES = $(wildcard kernel/*.cpp drivery/*.cpp cpu/*.cpp stdlib/*.cpp)
 HEADERS = $(wildcard kernel/*.h drivery/*.h cpu/*.h)
 # Nice syntax for file extension replacement
 OBJ = $(notdir $(ASM_SOURCES:.asm=.o)) $(notdir $(C_SOURCES:.c=.o)) $(notdir $(CXX_SOURCES:.cpp=.o))

@@ -2,13 +2,20 @@
 
 extern uint32_t _kernel_end;
 
+const char prompt[] = "> ";
+const uint32_t cislo = 0xDEADBEEF;
+
 void uzivatelsky_prikaz(char prikaz[]) {
+	if (prikaz[0] == '\0') { goto konec;}
 	input_mody |= 1;
 	if (strcmp(prikaz, "end") == 0 || strcmp(prikaz, "\\q") == 0) {
 		exit(1);
 	}
 	else if (strcmp(prikaz, "test") == 0) {
 		kprint("test");
+	}
+	else if (strcmp(prikaz, "print") == 0) {
+		kprint(hex2a(cislo));
 	}
 	else if (strcmp(prikaz, "cas") == 0) {
 		kprint("runtime: ");
@@ -29,10 +36,13 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		kprint('\n');
 	}
 	else {
-		kprint("prikaz, ktery jste zadal: ");
+		kprint("neznamy prikaz: ");
 		kprint(prikaz);
 	}
 
-	kprint("\n> ");
-	input_mody &= ~1;
+	kprint('\n');
+
+	konec:
+		kprint(prompt);
+		input_mody &= ~1;
 }

@@ -11,7 +11,7 @@ static void klavesnice_callback(registry_t registry) {
 		}
 	}
 	else if (scancode == ENTER_SC) {
-		kprint("\n");
+		kprint('\n');
 		uzivatelsky_prikaz(input_buffer); // v kernel.h
 
 		input_buffer[0] = '\0';
@@ -47,7 +47,7 @@ static void klavesnice_callback(registry_t registry) {
 	else if (scancode < 0x80) {
 		kprint("scancode: ");
 		kprint(i2a(scancode));
-		kprint("\n");
+		kprint('\n');
 	}
 
 //	kprint_at("modk: ", 3, 67);

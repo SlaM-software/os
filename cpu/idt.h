@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../libc/int.h"
+#include "../stdlib/int.h"
 #include "../cpu/typy.h"
 
 // segment selectors
