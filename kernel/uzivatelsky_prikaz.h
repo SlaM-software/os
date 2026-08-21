@@ -6,4 +6,6 @@
 #include "../stdlib/stdlib.h"
 #include "../cpu/timer.h"
 
+#include "../stdlib/bitset.h"
+
 void uzivatelsky_prikaz(char prikaz[]);

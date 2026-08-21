@@ -84,7 +84,7 @@ void zpracovat_vstup_normalni(const uint8_t scancode) {
 
 void zpracovat_vstup_extended(const uint8_t scancode) {
 	if (scancode == 0x50) {
-		kprint("DOLU");
+//		kprint("DOLU");
 	}
 	return;
 }

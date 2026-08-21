@@ -33,6 +33,20 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		kprint(hex2a(page));
 		kprint(", fyzicka adresa: ");
 		kprint(hex2a(fyzicka_adresa));
+//		kprint('\n');
+	}
+	else if (strcmp(prikaz, "bitset") == 0) {
+		std::bitset<16> test_bs = 0;
+
+		kprint(hex2a(test_bs[0]));
+		kprint('\n');
+
+		test_bs.set(0);
+		kprint(hex2a(test_bs[0]));
+		kprint('\n');
+
+		test_bs.flip(0);
+		kprint(hex2a(test_bs[0]));
 		kprint('\n');
 	}
 	else {
