@@ -24,7 +24,7 @@ void uzivatelsky_prikaz(char prikaz[]) {
 	}
 	else if (strcmp(prikaz, "page") == 0) {
 		uint32_t fyzicka_adresa;
-		uint32_t page = kmalloc(0x1000, 1, &fyzicka_adresa);
+		uint32_t page = kmalloc(0x100, 1, &fyzicka_adresa);
 
 		kprint("_kernel_end: ");
 		kprint(hex2a((uint32_t)&_kernel_end));
@@ -36,7 +36,7 @@ void uzivatelsky_prikaz(char prikaz[]) {
 //		kprint('\n');
 	}
 	else if (strcmp(prikaz, "bitset") == 0) {
-		std::bitset<16> test_bs = 0;
+		std::bitset<16> test_bs(0);
 
 		kprint(hex2a(test_bs[0]));
 		kprint('\n');
@@ -45,10 +45,14 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		kprint(hex2a(test_bs[0]));
 		kprint('\n');
 
-		test_bs.flip(0);
-		kprint(hex2a(test_bs[0]));
+		test_bs.flip(1);
+		kprint(hex2a(test_bs[1]));
 		kprint('\n');
-	}
+
+/*		uint16_t index = test_bs.prvni(0);
+		kprint(i2a(index));
+		kprint('\n');
+*/	}
 	else {
 		kprint("neznamy prikaz: ");
 		kprint(prikaz);

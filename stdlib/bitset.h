@@ -3,33 +3,41 @@
 #include "../stdlib/int.h"
 #include "../stdlib/math.h"
 
+#define WORD uint8_t
+// #define WORD_SIZE sizeof(WORD);
+
 namespace std {
-/*	class byte {
-	public:
-
-		uint8_t data = 0;
-
-		void set(uint8_t index) { data |= 1 << (index %8);}
-		void reset(uint8_t index) { data &= 1 << (index %8);}
-	}; */
-
 	template<uint16_t velikost> class bitset {
-		uint8_t data[(velikost +7) /8];
+		WORD data[(velikost +(sizeof(WORD) -1)) /sizeof(WORD)];
 
 	public:
 
 		bitset(bool bool_hodnota) {
-			uint8_t hodnota = 0;
-			if (bool_hodnota) { hodnota = 0xFF;}
-			for (uint16_t i = 0; i < velikost; i++) {
+			WORD hodnota = 0x00;
+			if (bool_hodnota) { hodnota = WORD(1);}
+			for (uint16_t i = 0; i < (velikost +7 /sizeof(WORD)); i++) {
 				data[i] = hodnota;
 			}
 		}
 
-		bool operator[] (uint16_t index) { return (data[index >> 3] >> index %8) & 1;}
-//		byte* operator[] (uint16_t index) { return &data[index >> 3];}
-		void set(uint16_t index) { data[index >> 3] |= 1 << (index %8);}
-		void reset(uint16_t index) { data[index >> 3] &= 1 << (index %8);}
-		void flip(uint16_t index) { data[index >> 3] ^= 1 << (index %8);}
+		bool operator[](uint16_t index) { return (data[index >> 3] >> (index %sizeof(WORD))) & 1;}
+
+		void set(uint16_t index) { data[index >> 3] |= 1u << (index %(sizeof(WORD) *8));}
+		void reset(uint16_t index) { data[index >> 3] &= ~(1u << (index %(sizeof(WORD) *8)));}
+		void flip(uint16_t index) { data[index >> 3] ^= 1u << (index %(sizeof(WORD) *8));}
+
+/*		uint16_t prvni(bool hodnota) {
+			uint16_t bajt_index = 0, bit_index = 0;
+			while (data[bajt_index] != WORD(hodnota) && (bajt_index < velikost /sizeof(WORD))) { bajt_index++;}
+			while ((((data[bajt_index] >> ((sizeof(WORD) *8) -1u -bit_index)) & 1u) != hodnota) && (bit_index < (sizeof(WORD) *8))) {
+				kprint(i2a(bit_index));
+				kprint(", ");
+				kprint(i2a((data[bajt_index] >> (sizeof(WORD) *8) -1u -bit_index) & 1u));
+				kprint('\n');
+				bit_index++;
+			}
+
+			return (bajt_index | bit_index);
+		} */
 	};
 }

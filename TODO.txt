@@ -1,3 +1,5 @@
+- zpravit std::bitset::prvni
+
 - dodelat bitset.h
 
 - po dotestovani odstranit string.h z zpracovani_vstupu.cpp (pokud nebude nadale nutny)

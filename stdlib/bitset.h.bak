@@ -1,0 +1,34 @@
+#pragma once
+
+#include "../stdlib/int.h"
+#include "../stdlib/math.h"
+
+// docasne TODO
+#include "../drivery/obrazovka.h"
+#include "../stdlib/string.h"
+
+#define WORD uint8_t
+// #define WORD_SIZE sizeof(WORD);
+
+namespace std {
+	template<uint16_t velikost> class bitset {
+		WORD data[(velikost +(sizeof(WORD) -1)) /sizeof(WORD)];
+
+	public:
+
+		bitset(bool bool_hodnota) {
+			WORD hodnota = 0;
+			if (bool_hodnota) { hodnota = WORD(1);}
+			for (uint16_t i = 0; i < velikost; i++) {
+				data[i] = hodnota;
+			}
+		}
+
+		bool operator[](uint16_t index) { return (data[index >> 3] >> (index %sizeof(WORD))) & 1;}
+
+		void set(uint16_t index);
+		void reset(uint16_t index);
+		void flip(uint16_t index);
+		uint16_t prvni(bool hodnota);
+	};
+}
