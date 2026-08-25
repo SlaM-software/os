@@ -49,10 +49,10 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		kprint(hex2a(test_bs[1]));
 		kprint('\n');
 
-/*		uint16_t index = test_bs.prvni(0);
+		uint16_t index = test_bs.prvni(0);
 		kprint(i2a(index));
 		kprint('\n');
-*/	}
+	}
 	else {
 		kprint("neznamy prikaz: ");
 		kprint(prikaz);
