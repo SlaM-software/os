@@ -1,9 +1,15 @@
 #include "../stdlib/mem.h"
 
-extern uint32_t _kernel_end;
-uint32_t adresa_volne_pameti = (uint32_t)&_kernel_end;
+// extern uint32_t _kernel_end;
+extern uint32_t _bss_end;
+uint32_t adresa_volne_pameti = (uint32_t)&_bss_end; // (uint32_t)&_kernel_end;
 
-static std::bitset<0x1000> allocated_mem(0);
+static std::bitset<POCET_ALOKOVATELNYCH_STRAN> allocated_mem;
+
+void init_pamet() {
+//	adresa_volne_pameti = (uint32_t)&_kernel_end;
+	adresa_volne_pameti = (uint32_t)&_bss_end;
+}
 
 void copy_pamet(const uint8_t *zdroj, uint8_t *cil, const uint32_t pocet_bajtu) {
 	for (uint32_t i = 0; i < pocet_bajtu; i++) {

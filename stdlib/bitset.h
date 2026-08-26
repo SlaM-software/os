@@ -12,9 +12,9 @@ namespace std {
 
 	public:
 
-		bitset(bool bool_hodnota) {
+		bitset(bool bool_hodnota = 0) {
 			WORD hodnota = bool_hodnota ? WORD(~0) : WORD(0);
-			if (bool_hodnota) { hodnota = WORD(~0);}
+//			if (bool_hodnota) { hodnota = WORD(~0);}
 			for (uint16_t i = 0; i < ((pocet_bitu +BITU_NA_WORD -1) /BITU_NA_WORD); i++) {
 				data[i] = hodnota;
 			}
@@ -32,5 +32,23 @@ namespace std {
 			while (at(index) != hodnota && index < pocet_bitu) { index++;}
 			return index;
 		}
+
+/*		uint16_t prvni(bool hodnota, uint8_t opakovani_hodnoty = 1) {
+			uint16_t index = 0;
+			do {
+				while (at(index) != hodnota && index < pocet_bitu) {
+					if (index == pocet_bitu) { return index;}
+					index++;
+				}
+
+				uint8_t i = 0;
+				while (at(index +i) == hodnota && i < opakovani_hodnoty) {
+					if (i >= opakovani_hodnoty) { return index;}
+					i++;
+				}
+			} while (index < pocet_bitu);
+
+			return index;
+		}*/
 	};
 }
