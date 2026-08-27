@@ -1,4 +1,4 @@
-#include "../drivery/rozlozeni_klaves.h"
+#include "../drivery/rozlozeni_klaves.hpp"
 
 const char *sc_jmeno[POCET_KLAVES] = { "ERROR",
 		"Esc",

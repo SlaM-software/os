@@ -1,4 +1,4 @@
-#include "../kernel/uzivatelsky_prikaz.h"
+#include "../kernel/uzivatelsky_prikaz.hpp"
 
 extern uint32_t _kernel_end;
 

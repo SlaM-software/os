@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../drivery/obrazovka.h"
-#include "../stdlib/string.h"
-#include "../kernel/zpracovani_vstupu.h"
+#include "../drivery/obrazovka.hpp"
+#include "../stdlib/string.hpp"
+#include "../kernel/zpracovani_vstupu.hpp"
 
 namespace std {
 	const char endl = '\n';

@@ -1,11 +1,11 @@
 #pragma once
 
-#include "../cpu/idt.h"
-#include "../drivery/obrazovka.h"
-#include "../stdlib/string.h"
-#include "../cpu/porty.h"
-#include "../cpu/timer.h"
-#include "../drivery/klavesnice.h"
+#include "../cpu/idt.hpp"
+#include "../drivery/obrazovka.hpp"
+#include "../stdlib/string.hpp"
+#include "../cpu/porty.hpp"
+#include "../cpu/timer.hpp"
+#include "../drivery/klavesnice.hpp"
 
 extern "C" {
 	// ISR pro CPU vyjimky

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../stdlib/int.h"
-#include "../stdlib/bitset.h"
-#include "../stdlib/unused.h"
+#include "../stdlib/int.hpp"
+#include "../stdlib/bitset.hpp"
+#include "../stdlib/unused.hpp"
 
 #define PAGE_SIZE 0x100
 #define POCET_ALOKOVATELNYCH_STRAN 0x1000

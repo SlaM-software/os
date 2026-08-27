@@ -1,4 +1,4 @@
-#include "../stdlib/string.h"
+#include "../stdlib/string.hpp"
 
 /* char* std::string::str() {
 	return string;

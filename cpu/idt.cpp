@@ -1,4 +1,4 @@
-#include "idt.h"
+#include "idt.hpp"
 
 void set_idt_branu(int n, uint32_t handler) {
 	idt[n].nizsi_offset = nizsich_16(handler);

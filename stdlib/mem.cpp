@@ -1,4 +1,4 @@
-#include "../stdlib/mem.h"
+#include "../stdlib/mem.hpp"
 
 // extern uint32_t _kernel_end;
 extern uint32_t _bss_end;

@@ -1,4 +1,4 @@
-#include "obrazovka.h"
+#include "obrazovka.hpp"
 
 /* Private funkce: */
 int16_t get_kurzor_offset();

@@ -1,6 +1,6 @@
-#include "../kernel/zpracovani_vstupu.h"
+#include "../kernel/zpracovani_vstupu.hpp"
 
-#include "../stdlib/string.h" // TODO
+#include "../stdlib/string.hpp" // TODO
 
 uint8_t mod_klavesy = 0;
 uint8_t input_mody = 0;

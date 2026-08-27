@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../stdlib/int.h"
-#include "../drivery/obrazovka.h"
+#include "../stdlib/int.hpp"
+#include "../drivery/obrazovka.hpp"
 
 #define STRING_MAX_SIZE 256
 static const char hex_abeceda[16] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};

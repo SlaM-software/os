@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../cpu/porty.h"
-#include "../stdlib/mem.h"
-#include "../stdlib/int.h"
+#include "../cpu/porty.hpp"
+#include "../stdlib/mem.hpp"
+#include "../stdlib/int.hpp"
 
 #define VIDEO_ADDRESS ((uint8_t*)0xb8000)
 #define MAX_RADKU 25 // 25

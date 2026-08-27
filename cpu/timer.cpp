@@ -1,4 +1,4 @@
-#include "timer.h"
+#include "timer.hpp"
 
 uint64_t volatile cas = 0;
 static float tick_ms = 1;

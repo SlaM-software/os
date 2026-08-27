@@ -1,4 +1,4 @@
-#include "../cpu/isr.h"
+#include "../cpu/isr.hpp"
 
 isr_t interrupt_handlers[256];
 

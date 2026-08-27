@@ -1,4 +1,4 @@
-#include "../drivery/klavesnice.h"
+#include "../drivery/klavesnice.hpp"
 
 static void klavesnice_callback(registry_t registry) {
 	// PIC zanecha scancode na portu 0x60

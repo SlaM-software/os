@@ -1,4 +1,4 @@
-#include "porty.h"
+#include "porty.hpp"
 
 uint8_t port_byte_in(uint16_t port) {
 	uint16_t vysledek;

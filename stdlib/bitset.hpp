@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../stdlib/int.h"
-#include "../stdlib/math.h"
+#include "../stdlib/int.hpp"
+#include "../stdlib/math.hpp"
 
 #define WORD uint8_t
 #define BITU_NA_WORD (sizeof(WORD) *8)

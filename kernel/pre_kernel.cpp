@@ -1,5 +1,5 @@
-#include "../stdlib/int.h"
-#include "../stdlib/mem.h"
+#include "../stdlib/int.hpp"
+#include "../stdlib/mem.hpp"
 
 extern uint32_t _bss_start, _bss_end;
 // extern uint32_t _data_start, _data_end;

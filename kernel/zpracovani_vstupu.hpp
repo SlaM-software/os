@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../stdlib/string.h"
-#include "../drivery/rozlozeni_klaves.h"
-#include "../kernel/uzivatelsky_prikaz.h"
+#include "../stdlib/string.hpp"
+#include "../drivery/rozlozeni_klaves.hpp"
+#include "../kernel/uzivatelsky_prikaz.hpp"
 
 extern uint8_t mod_klavesy;
 extern uint8_t input_mody;

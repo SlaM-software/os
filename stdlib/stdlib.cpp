@@ -1,4 +1,4 @@
-#include "../stdlib/stdlib.h"
+#include "../stdlib/stdlib.hpp"
 
 #define STRED_OFFSET 913
 

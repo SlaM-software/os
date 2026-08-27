@@ -1,4 +1,4 @@
-#include "../kernel/kernel.h"
+#include "../kernel/kernel.hpp"
 
 const uint8_t hex = 0x3a;
 

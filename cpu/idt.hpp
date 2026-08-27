@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../stdlib/int.h"
-#include "../cpu/typy.h"
+#include "../stdlib/int.hpp"
+#include "../cpu/typy.hpp"
 
 // segment selectors
 #define KERNEL_CS 0x08
