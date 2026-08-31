@@ -1,10 +1,8 @@
 #include "../kernel/kernel.hpp"
 
-const uint8_t hex = 0x3a;
-
-char str[] = "napiste neco a kernel to zpracuje.\nnapiste \"end\" pro zastaveni prcesoru.\n> ";
-
 extern "C" void kernel_main() {
+	char str[] = "napiste neco a kernel to zpracuje.\nnapiste \"end\" pro zastaveni prcesoru.\n> ";
+
 	clear_obrazovky();
 
 	isr_install();

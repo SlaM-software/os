@@ -20,8 +20,9 @@ int main() {
 	if (!bootsect_s.is_open()) { return s_open_err(CKS_BOOTSECT);}
 	std::fstream disk_s(CKS_DISK, std::ios::binary | std::ios::out | std::ios::trunc);
 	if (!disk_s.is_open()) { return s_open_err(CKS_DISK);}
+	std::fstream kernel_s(CKS_KERNEL, std::ios::binary | std::ios::in | std::ios::app);
 
-	bootsect_s.seekg(0);
+//	bootsect_s.seekg(0);
 	bootsect_s.read(reinterpret_cast<char*>(bootsect), sizeof(bootsect) -sizeof(MAGICNUM));
 	bootsect_s.close();
 
