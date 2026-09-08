@@ -45,7 +45,7 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		kprint(hex2a(test_bs[0]));
 		kprint('\n');
 
-		test_bs.flip(1);
+		test_bs.flip(0);
 		kprint(hex2a(test_bs[1]));
 		kprint('\n');
 
