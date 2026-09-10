@@ -40,11 +40,11 @@ int main() {
 		}
 	}
 
-/*	for (uint16_t i = 0; i < sizeof(bootsect); i++) {
+	for (uint16_t i = 0; i < sizeof(bootsect); i++) {
 		std::cout << std::hex << std::setw(2) << std::setfill('0') << int(bootsect[i]) << " ";
 		if ((i +1) % 16 == 0) { std::cout << "\n";}
 	}
-	std::cout << "\n"; //
+	std::cout << "\n";
 
 	disk_s.seekp(0);
 	disk_s.write(reinterpret_cast<char*>(bootsect), sizeof(bootsect));

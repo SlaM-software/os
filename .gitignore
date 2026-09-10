@@ -1,9 +1,9 @@
 obj/
-bin/
 rozlozeny_kod/
 elf/
 testy/
 zaloha/
+fs/program
 
 *.obj
 
