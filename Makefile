@@ -23,18 +23,23 @@ GDB = /usr/local/i386elfgcc/bin/i386-elf-gdb
 CFLAGS = -g -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector -nostartfiles -nodefaultlibs -Wall -Wextra -Werror
 CXXFLAGS = $(CFLAGS)
 
-# First rule is run by default
+# First rule is r by default
+r: os-image.bin
+	qemu-system-i386 -drive file=bin/os-image.bin,if=ide,format=raw
+
 c:
 	rm -rf bin/*.bin obj/*.o elf/*.elf *.elf rozlozeny_kod/*.elf
-	make run
-run: os-image.bin
-	qemu-system-i386 -drive file=bin/os-image.bin,if=floppy,format=raw
+	make r
 
 s:
 	make c CFLAGS="$(CFLAGS) -O3" CXXFLAGS="$(CFLAGS)"
 
 os-image.bin: bootsect.bin kernel.bin
-	cat $(addprefix bin/,$^) > bin/os-image.bin
+#	cat $(addprefix bin/,$^) > bin/os-image.bin
+	cat bin/bootsect.bin > bin/os-image.bin
+	dd if=/dev/zero bs=512 count=1 >> bin/os-image.bin
+	cat bin/kernel.bin >> bin/os-image.bin
+	truncate -s 1474560 bin/os-image.bin
 
 # '--oformat binary' deletes all symbols as a collateral, so we don't need
 # to 'strip' them manually on this case
@@ -67,4 +72,4 @@ d: os-image.bin kernel.elf
 #c:
 #	rm -rf bin/*.bin rozlozeny_kod/*.dis obj/*.o elf/*.elf *.elf
 #	rm -rf kernel/*.o boot/*.bin drivery/*.o boot/*.o
-#	make run
+#	make r

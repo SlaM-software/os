@@ -120,9 +120,9 @@ void irq_install() {
 
 void isr_handler(registry_t registry) {
 	kprint("Prijat interrupt: ");
-	char string[3];
-	i2a(registry.int_no, string);
-	kprint(string);
+//	char string[3];
+//	i2a(registry.int_no, string);
+	kprint(i2a(registry.int_no));
 	kprint('\n');
 	kprint(vyjimky_zpravy[registry.int_no]);
 	kprint('\n');

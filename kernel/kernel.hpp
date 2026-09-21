@@ -9,5 +9,6 @@
 #include "../kernel/zpracovani_vstupu.hpp"
 #include "../kernel/uzivatelsky_prikaz.hpp"
 
+#include "../drivery/disk.hpp"
 
 void uzivatelsky_prikaz(char prikaz[] = {});

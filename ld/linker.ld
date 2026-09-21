@@ -2,6 +2,7 @@ ENTRY(_start)
 
 SECTIONS {
 	. = 0x00001000; /* to, kde zacina kernel */
+	_kernel_start = .;
 
 	.text : ALIGN(4K) {
 		*(.text*)

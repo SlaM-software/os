@@ -4,6 +4,8 @@
 #include "../stdlib/string.hpp"
 #include "../kernel/zpracovani_vstupu.hpp"
 
+extern input_mody;
+
 namespace std {
 	const char endl = '\n';
 
@@ -16,16 +18,16 @@ namespace std {
 
 	class cin {
 		private:
-			char* input_str = nullptr;
+			char input_str = "";
 		public:
-			char* operator>>(char input_str[]) {
-				input_mody |= 2;
+			char operator>>(char input_str[]) {
+				input_mody |= (1 << BEZICI_CIN);
 
-				while (input_mody & 2) {}
+				while (input_mody & BEZICI_CIN) {}
 
 				str_set(input_buffer, input_str);
 
-				input_mody &= ~2;
+				input_mody &= ~BEZICI_CIN;
 
 				return input_str;
 			}

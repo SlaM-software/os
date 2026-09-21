@@ -10,6 +10,14 @@ extern "C" void kernel_main() {
 
 	kprint(str);
 
+	uint8_t data_1[512] = {};
+	disk_precist_sektor(1, data_1);
+
+	kprint_at(i2a(data_1[0]), 0, 72);
+
+	data_1[0]++;
+	disk_zapsat_sektor(1, data_1);
+
 /*	kprint(string.str());
 	kprint('\n');
 	string.push_back('1');

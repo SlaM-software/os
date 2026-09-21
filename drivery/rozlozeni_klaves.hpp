@@ -7,7 +7,7 @@
 #define L_CTRL_SC 0x1D
 #define L_SHIFT_SC 0x2A
 #define R_SHIFT_SC 0x36
-#define L_ALT_SC 0x38
+#define ALT_SC 0x38
 #define CAPSLCK_SC 0x3A
 #define NUMLCK_SC 0x45
 #define L_SUPER_SC 0x5B

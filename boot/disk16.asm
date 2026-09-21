@@ -6,7 +6,7 @@ disk_load:
 
 	mov ah, 0x02 ; ---- BIOS argument pro cteni
 	mov al, dh   ; ---- pocet sektoru na precteni
-	mov cl, 0x02 ; ---- sektor (0x01 ... 0x11)
+	mov cl, 0x03 ; ---- sektor zacatku kernelu (0x01 ... 0x11)
 
 	mov ch, 0x00 ; ---- cylindr (0x00 ... 3FF, vrchni dva bity v 'cl')
 	mov dh, 0x00 ; ---- cislo hlavice
