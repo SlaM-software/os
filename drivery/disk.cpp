@@ -27,7 +27,7 @@ void disk_zapsat_sektor(const uint32_t LBA, uint8_t data[]) {
 	while (!(port_byte_in(0x1F7) & 0x08)) {} // na 3. bitu zprava je DRQ
 
 	uint16_t* ukazatel_na_data = (uint16_t*)data;
-	for (uint16_t i = 0; i < 256; i++) {
+	for (uint16_t i = 0; i < (DISK_BLOCK_SIZE >> 1); i++) {
 		port_word_out(0x1F0, ukazatel_na_data[i]);
 	}
 
@@ -40,7 +40,7 @@ void disk_zapsat_sektor(const uint32_t LBA, uint8_t data[]) {
 	}
 }
 
-void disk_precist_sektor(const uint32_t LBA, uint8_t data[]) {
+uint8_t* disk_precist_sektor(const uint32_t LBA, uint8_t data[]) {
 	while ((port_byte_in(0x1F7) & 0b10000000)) {} // nejvyssi bit je 1 pokud je disk BSY
 
 	port_byte_out(0x1F6, 0b11100000 | ((LBA >> 24) &0x0F)); /* 11100000 (zprava doleva):
@@ -62,7 +62,7 @@ void disk_precist_sektor(const uint32_t LBA, uint8_t data[]) {
 	while (!(port_byte_in(0x1F7) & 0x08)) {} // na 3. bitu zprava je DRQ
 
 	uint16_t* ukazatel_na_data = (uint16_t*)data;
-	for (uint16_t i = 0; i < 256; i++) {
+	for (uint16_t i = 0; i < (DISK_BLOCK_SIZE >> 1); i++) {
 		ukazatel_na_data[i] = port_word_in(0x1F0);
 	}
 
@@ -73,4 +73,11 @@ void disk_precist_sektor(const uint32_t LBA, uint8_t data[]) {
 		uint8_t chyba = port_byte_in(0x1F1);
 		kprint(bin2a(chyba));
 	}
+
+	return (uint8_t*)ukazatel_na_data;
+}
+
+void disk_zjistit_format() {
+	uint8_t superblock[DISK_BLOCK_SIZE] = {};
+	disk_precist_sektor(0, superblock);
 }

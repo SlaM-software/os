@@ -1,3 +1,5 @@
+- dodelat drivery/obrazovka.cpp
+
 - zpravit std::bitset::prvni
 
 - dodelat bitset.h

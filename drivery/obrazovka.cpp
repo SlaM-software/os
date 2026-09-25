@@ -1,18 +1,21 @@
 #include "obrazovka.hpp"
 
+uint16_t globalni_offset = 0;
+
 /* Private funkce: */
-int16_t get_kurzor_offset();
-void set_kurzor_offset(int16_t offset);
-int16_t print_char(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut = BARVA_VYCHOZI);
-int16_t get_offset(int8_t radek, int8_t sloupec);
-int8_t get_offset_radek(int16_t offset);
-int8_t get_offset_sloupec(int16_t offset);
+uint16_t get_kurzor_offset();
+void set_kurzor_offset(uint16_t offset);
+uint16_t print_char(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut = BARVA_VYCHOZI);
+uint16_t print_char(const char ch, uint16_t offset, const uint8_t atribut = BARVA_VYCHOZI);
+uint16_t get_offset(int8_t radek, int8_t sloupec);
+int8_t get_offset_radek(uint16_t offset);
+int8_t get_offset_sloupec(uint16_t offset);
 
 /*
 	Public kermnel funkce
 */
-int16_t kprint_at(const char *zprava, int8_t radek, int8_t sloupec, const uint8_t atribut_l, const uint8_t atribut_h) {
-	int16_t offset;
+uint16_t kprint_at(const char *zprava, int8_t radek, int8_t sloupec, const uint8_t atribut_l, const uint8_t atribut_h) {
+	uint16_t offset;
 
 	if (radek >= 0 && sloupec >= 0) {
 		offset = get_offset(radek, sloupec);
@@ -33,8 +36,8 @@ int16_t kprint_at(const char *zprava, int8_t radek, int8_t sloupec, const uint8_
 	return offset;
 }
 
-int16_t kprint_at(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut_l, const uint8_t atribut_h) {
-	int16_t offset;
+uint16_t kprint_at(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut_l, const uint8_t atribut_h) {
+	uint16_t offset;
 
 	if (radek >= 0 && sloupec >= 0) {
 		offset = get_offset(radek, sloupec);
@@ -61,18 +64,18 @@ int16_t kprint_at(const char ch, int8_t radek, int8_t sloupec, const uint8_t atr
 }
 
 void kprint(const char *zprava, const uint8_t atribut_l, const uint8_t atribut_h) {
-	int16_t offset = kprint_at(zprava, -1, -1, atribut_l, atribut_h);
-	set_kurzor_offset(offset);
+	globalni_offset = kprint_at(zprava, -1, -1, atribut_l, atribut_h);
+	set_kurzor_offset(globalni_offset);
 }
 
 void kprint(const char ch, const uint8_t atribut_l, const uint8_t atribut_h) {
-	int16_t offset = kprint_at(ch, -1, -1, atribut_l, atribut_h);
-	set_kurzor_offset(offset);
+	globalni_offset = kprint_at(ch, -1, -1, atribut_l, atribut_h);
+	set_kurzor_offset(globalni_offset);
 }
 
-int16_t kerase_back_at(uint8_t pocet_znaku, int8_t radek, int8_t sloupec) {
-//	uint8_t *obrazovka = VIDEO_ADDRESS;
-	int16_t offset;
+uint16_t kerase_back_at(uint8_t pocet_znaku, int8_t radek, int8_t sloupec) {
+//	uint8_t *obrazovka = VIDEO_ADRESA;
+	uint16_t offset;
 
 	if (radek < 0 || sloupec < 0) {
 		offset = get_kurzor_offset();
@@ -98,30 +101,24 @@ int16_t kerase_back_at(uint8_t pocet_znaku, int8_t radek, int8_t sloupec) {
 	Private kernel funkce
 */
 
-int16_t print_char(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut) {
-	uint8_t *obrazovka = VIDEO_ADDRESS;
+uint16_t print_char(const char ch, uint16_t offset, const uint8_t atribut) {
+	uint8_t *obrazovka = VIDEO_ADRESA;
 
-	if (radek >= MAX_RADKU || sloupec >= MAX_SLOUPCU) {
-		obrazovka[2*(MAX_RADKU)*(MAX_SLOUPCU)-2] = 'E'; // 2*(MAX_RADKU)*(MAX_SLOUPCU) == dolni pravy roh obrazovky
-		obrazovka[2*(MAX_RADKU)*(MAX_SLOUPCU)-1] = BARVA_CHYBA; // (((CERVENA << 8) | BILA) & 0xff);
+//	if (radek >= MAX_RADKU || sloupec >= MAX_SLOUPCU) {
+	if (offset >= (2*	(MAX_RADKU *MAX_SLOUPCU))) {
+		obrazovka[(2*	(MAX_RADKU *MAX_SLOUPCU)) -2] = 'E'; // 2*(MAX_RADKU)*(MAX_SLOUPCU) == dolni pravy roh obrazovky
+		obrazovka[(2*	(MAX_RADKU *MAX_SLOUPCU)) -1] = BARVA_CHYBA; // (((CERVENA << 8) | BILA) & 0xff);
 
-		obrazovka[MAX_RADKU*MAX_SLOUPCU-2] = 'E'; // MAX_RADKU*MAX_SLOUPCU == prostredek obrazovky
-		obrazovka[MAX_RADKU*MAX_SLOUPCU-1] = BARVA_CHYBA; // (((CERVENA << 8) | BILA) & 0xff); // (vypis cerveneho E i doprostred obrazovky aby si ho uzivatel hned vsiml)
+		obrazovka[		(MAX_RADKU *MAX_SLOUPCU) -2	] = 'E'; // MAX_RADKU*MAX_SLOUPCU == prostredek obrazovky
+		obrazovka[		(MAX_RADKU *MAX_SLOUPCU) -1	] = BARVA_CHYBA; // (((CERVENA << 8) | BILA) & 0xff); // (vypis cerveneho E i doprostred obrazovky aby si ho uzivatel hned vsiml)
 
-		return get_offset(radek, sloupec);
+		return offset;
 	}
 
-	int16_t offset;
-
-	if (radek >= 0 && sloupec >= 0) {
-		offset = get_offset(radek, sloupec);
-	}
-	else {
-		offset = get_kurzor_offset();
-	}
 	if (ch == '\n') {
-		radek = get_offset_radek(offset);
-		offset = get_offset(radek+1, 0);
+/*		uint8_t radek = get_offset_radek(offset);
+		offset = get_offset(radek+1, 0); */
+		offset = get_offset((offset /(2* MAX_SLOUPCU)) +1, 0);
 	}
 	else {
 		obrazovka[offset] = ch;
@@ -130,33 +127,50 @@ int16_t print_char(const char ch, int8_t radek, int8_t sloupec, const uint8_t at
 		offset += 2;
 	}
 
-	if (offset >= MAX_RADKU * MAX_SLOUPCU * 2) {
-		for (uint8_t i = 0; i < MAX_RADKU; i++) {
-			copy_pamet(VIDEO_ADDRESS + get_offset(i, 0), VIDEO_ADDRESS + get_offset(i-1, 0), MAX_SLOUPCU * 2);
+	if (offset >= (2* MAX_RADKU *MAX_SLOUPCU)) {
+/*		for (uint8_t i = 0; i < MAX_RADKU; i++) {
+			copy_pamet(VIDEO_ADRESA + get_offset(i, 0), VIDEO_ADRESA + get_offset(i-1, 0), MAX_SLOUPCU * 2);
 		}
 
-		uint8_t* posledni_radka = VIDEO_ADDRESS + get_offset(MAX_RADKU-1, 0);
+		uint8_t* posledni_radka = VIDEO_ADRESA + get_offset(MAX_RADKU-1, 0);
 		for (uint8_t i = 0; i < MAX_SLOUPCU * 2; i+=2) {
 			posledni_radka[i] = ' ';
 			posledni_radka[i+1] = BARVA_VYCHOZI;
-		}
+		} */
 
-		offset -= (2 * MAX_SLOUPCU);
+		copy_pamet(VIDEO_ADRESA + (2* MAX_SLOUPCU), VIDEO_ADRESA, (2* MAX_RADKU * MAX_SLOUPCU));
+
+		offset -= (2* MAX_SLOUPCU);
 	}
 
 	return offset;
 }
 
-int16_t get_kurzor_offset() {
+uint16_t print_char(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut) {
+	uint16_t offset;
+
+	if (radek > 0 && sloupec > 0) {
+		offset = get_offset(radek, sloupec);
+	}
+	else {
+//		offset = get_kurzor_offset();
+		offset = globalni_offset;
+	}
+
+	offset = print_char(ch, offset, atribut);
+	return offset;
+}
+
+uint16_t get_kurzor_offset() {
 	port_byte_out(REG_OBRAZOVKA_CTRL, 14);
-	int16_t kurzor = (port_byte_in(REG_OBRAZOVKA_DATA) << 8);
+	uint16_t kurzor = (port_byte_in(REG_OBRAZOVKA_DATA) << 8);
 	port_byte_out(REG_OBRAZOVKA_CTRL, 15);
 	kurzor |= port_byte_in(REG_OBRAZOVKA_DATA);
 
-	return kurzor*2; // *2 protoze kazdy char ma i atribut
+	return (2* kurzor); // 2* protoze kazdy char ma i atribut
 }
 
-void set_kurzor_offset(int16_t offset) {
+void set_kurzor_offset(uint16_t offset) {
 	offset /= 2;
 
 	port_byte_out(REG_OBRAZOVKA_CTRL, 14);
@@ -166,24 +180,24 @@ void set_kurzor_offset(int16_t offset) {
 }
 
 void clear_obrazovky() {
-	uint8_t *obrazovka = VIDEO_ADDRESS;
+	uint8_t *obrazovka = VIDEO_ADRESA;
 
 	for (uint16_t i=0; i < POCET_PIXELU; i++) {
-		obrazovka[i*2] = ' ';
-		obrazovka[i*2+1] = BARVA_VYCHOZI;
+		obrazovka[(2* i)	] = ' ';
+		obrazovka[(2* i) +1	] = BARVA_VYCHOZI;
 	}
 
 	set_kurzor_offset(get_offset(0, 0));
 }
 
-int16_t get_offset(int8_t radek, int8_t sloupec) {
+uint16_t get_offset(int8_t radek, int8_t sloupec) {
 	return 2*(radek*MAX_SLOUPCU+sloupec);
 }
 
-int8_t get_offset_radek(int16_t offset) {
+int8_t get_offset_radek(uint16_t offset) {
 	return offset/(2*MAX_SLOUPCU);
 }
 
-int8_t get_offset_sloupec(int16_t offset) {
-	return (offset - (get_offset_radek(offset)*2*MAX_SLOUPCU)) /2;
+int8_t get_offset_sloupec(uint16_t offset) {
+	return (offset - (2* get_offset_radek(offset) *MAX_SLOUPCU)) /2;
 }

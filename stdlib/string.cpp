@@ -117,7 +117,9 @@ int a2i(const char string[], int cislo) {
 			cislo += (string[i] -48);
 		}
 		else {
-			kprint("chyba! invalidni znak pri a2i\n");
+//			kprint("chyba! invalidni znak pri a2i\n");
+
+			// cerr();
 		}
 	}
 
