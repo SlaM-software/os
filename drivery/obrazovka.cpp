@@ -190,14 +190,14 @@ void clear_obrazovky() {
 	set_kurzor_offset(get_offset(0, 0));
 }
 
-uint16_t get_offset(int8_t radek, int8_t sloupec) {
+inline uint16_t get_offset(int8_t radek, int8_t sloupec) {
 	return 2*(radek*MAX_SLOUPCU+sloupec);
 }
 
-int8_t get_offset_radek(uint16_t offset) {
+inline int8_t get_offset_radek(uint16_t offset) {
 	return offset/(2*MAX_SLOUPCU);
 }
 
-int8_t get_offset_sloupec(uint16_t offset) {
+inline int8_t get_offset_sloupec(uint16_t offset) {
 	return (offset - (2* get_offset_radek(offset) *MAX_SLOUPCU)) /2;
 }
