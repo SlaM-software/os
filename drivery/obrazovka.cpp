@@ -28,11 +28,11 @@ uint16_t kprint_at(const char *zprava, int8_t radek, int8_t sloupec, const uint8
 
 	// loop pro kazdy char ch ve stringu
 	for (uint8_t i = 0; zprava[i] != 0 && i < 255; i++) {
-		offset = print_char(zprava[i], radek, sloupec, (((atribut_h << 4) & 0xff) | atribut_l));
-		// vypocitat radek a sloupec pro dalsi iteraci
+		offset = print_char(zprava[i], offset, (((atribut_h << 4) & 0xff) | atribut_l));
+/*		// vypocitat radek a sloupec pro dalsi iteraci
 		radek = get_offset_radek(offset);
 		sloupec = get_offset_sloupec(offset);
-	}
+*/	}
 	return offset;
 }
 
@@ -187,7 +187,8 @@ void clear_obrazovky() {
 		obrazovka[(2* i) +1	] = BARVA_VYCHOZI;
 	}
 
-	set_kurzor_offset(get_offset(0, 0));
+	set_kurzor_offset(0);
+	globalni_offset = 0;
 }
 
 inline uint16_t get_offset(int8_t radek, int8_t sloupec) {

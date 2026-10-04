@@ -1,7 +1,7 @@
 #include "../kernel/kernel.hpp"
 
 extern "C" void kernel_main() {
-	char str[] = "napiste neco a kernel to zpracuje.\nnapiste \"end\" pro zastaveni prcesoru.\n> ";
+	char str[] = "> ";
 
 	clear_obrazovky();
 
@@ -12,10 +12,10 @@ extern "C" void kernel_main() {
 
 	uint8_t data_1[512] = {};
 	disk_precist_sektor(1, data_1);
+	data_1[0]++;
 
 	kprint_at(i2a(data_1[0]), 0, 72);
 
-	data_1[0]++;
 	disk_zapsat_sektor(1, data_1);
 
 /*	kprint(string.str());

@@ -15,7 +15,7 @@ KERNEL_OFFSET equ 0x1000
 
 BOOT_DRIVE: db 0
 INFO_REAL_MODE: db "Started in 16-bit real mode.\n", 0
-INFO_PROTECT_MODE: db "Landed 32-bit protect mode.\n", 0
+INFO_PROTECT_MODE: db "Landed in 32-bit protect mode.", 0
 INFO_KERNEL_LOAD: db "Loading kernel into memory.\n", 0
 
 %include "boot/disk16.asm"

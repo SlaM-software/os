@@ -3,7 +3,7 @@
 extern uint32_t _kernel_end;
 
 const char prompt[] = "> ";
-const uint32_t cislo = 0xDEADBEEF;
+const uint128_t cislo = 0x132465798ACBDFE;
 
 void uzivatelsky_prikaz(char prikaz[]) {
 	if (prikaz[0] == '\0') { goto konec;}
@@ -94,6 +94,9 @@ void uzivatelsky_prikaz(char prikaz[]) {
 			kprint(hex2a(data_r[i]));
 			kprint(' ');
 		}
+	}
+	else if (strcmp(prikaz, "clear") == 0) {
+		clear_obrazovky();
 	}
 	else {
 		kprint("neznamy prikaz: ");
