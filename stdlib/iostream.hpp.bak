@@ -2,21 +2,32 @@
 
 #include "../drivery/obrazovka.hpp"
 #include "../stdlib/string.hpp"
-#include "../kernel/zpracovani_vstupu.hpp"
+// #include "../kernel/zpracovani_vstupu.hpp"
 
-extern input_mody;
+// extern uint8_t input_mody;
 
 namespace std {
-	const char endl = '\n';
+	class ostream {
+		public:
+			ostream& operator<<(const char str[]) {
+				kprint(str);
+				return *this;
+			}
+			ostream& operator<<(const char ch) {
+				kprint(ch);
+				return *this;
+			}
 
-	class cout {
-		void operator<<(const char str[]) { kprint(str);}
-		void operator<<(const char ch) { kprint(ch);}
-
-		void operator<<(const int cislo) { kprint(i2a(cislo));}
+			ostream& operator<<(const int cislo) {
+				kprint(i2a(cislo));
+				return *this;
+			}
 	};
 
-	class cin {
+	extern ostream cout;
+	const char endl = '\n';
+
+/*	class cin {
 		private:
 			char input_str = "";
 		public:
@@ -31,5 +42,5 @@ namespace std {
 
 				return input_str;
 			}
-	};
+	}; */
 }

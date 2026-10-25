@@ -77,7 +77,25 @@ uint8_t* disk_precist_sektor(const uint32_t LBA, uint8_t data[]) {
 	return (uint8_t*)ukazatel_na_data;
 }
 
-void disk_zjistit_format() {
-	uint8_t superblock[DISK_BLOCK_SIZE] = {};
-	disk_precist_sektor(0, superblock);
+uint8_t disk_format_zjistit() {
+	disk_superblock_t superblock;
+	disk_precist_sektor(0, reinterpret_cast<uint8_t*>(&superblock));
+
+/*	for (uint16_t i = 0; i < sizeof(superblock); i++) {
+		kprint(hex2a(superblock[i]));
+		kprint(' ');
+	}
+	kprint('\n'); */
+
+	{
+		uint8_t i = 0;
+		while ((i < sizeof(SLAMFS_MAGICNUM)) && superblock.magicnum[i] == SLAMFS_MAGICNUM[i]) {
+			i++;
+		}
+		if (i == sizeof(SLAMFS_MAGICNUM)) {
+			return 1;
+		}
+	}
+
+	return 0;
 }

@@ -46,5 +46,9 @@ BEGIN_PM:
 
 	jmp $
 
-times 510 - ($ - $$) db 0
+times 503 - ($ - $$) db 0
+db 0xeb
+db 0xfe
+db "SlaM"
+db 0xF5
 dw 0xaa55

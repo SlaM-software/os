@@ -5,6 +5,7 @@ isr_common_stub:
 	; 1 ulozit stav CPU
 	pusha
 	mov ax, ds ; ds = spodnich 16 bitu z eax
+	push eax ; ulozeni datasegment deskriptoru
 	mov ax, 0x10 ; kernel datasegment deskriptor
 	mov ax, ax
 	mov ds, ax

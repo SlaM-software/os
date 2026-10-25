@@ -22,6 +22,7 @@
 #define REG_OBRAZOVKA_DATA 0x3d5
 
 /* Public kernel funkce */
+void init_obrazovky();
 void clear_obrazovky();
 uint16_t kprint_at(const char *zprava, int8_t radek, int8_t sloupec, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
 uint16_t kprint_at(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);

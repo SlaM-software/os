@@ -98,6 +98,9 @@ void uzivatelsky_prikaz(char prikaz[]) {
 	else if (strcmp(prikaz, "clear") == 0) {
 		clear_obrazovky();
 	}
+	else if (strcmp(prikaz, "format_disku") == 0) {
+		kprint(i2a(disk_format_zjistit()));
+	}
 	else {
 		kprint("neznamy prikaz: ");
 		kprint(prikaz);

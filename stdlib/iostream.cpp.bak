@@ -1,0 +1,5 @@
+#include "../stdlib/iostream.hpp"
+
+namespace std {
+	ostream cout;
+}

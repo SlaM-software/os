@@ -139,7 +139,11 @@ uint16_t print_char(const char ch, uint16_t offset, const uint8_t atribut) {
 		} */
 
 		copy_pamet(VIDEO_ADRESA + (2* MAX_SLOUPCU), VIDEO_ADRESA, (2* MAX_RADKU * MAX_SLOUPCU));
-
+/*		for (uint16_t i = 2* (POCET_PIXELU -MAX_SLOUPCU); i < (2* POCET_PIXELU); i+= 2) {
+//			obrazovka[i		] = ' ';
+			obrazovka[i +1	] = BARVA_VYCHOZI;
+		}
+*/
 		offset -= (2* MAX_SLOUPCU);
 	}
 
@@ -179,10 +183,21 @@ void set_kurzor_offset(uint16_t offset) {
 	port_byte_out(REG_OBRAZOVKA_DATA, (uint8_t)(offset & 0xFF));
 }
 
+void init_obrazovky() {
+	uint8_t *obrazovka = VIDEO_ADRESA;
+	for (uint16_t i = 2* POCET_PIXELU; i < 2* (POCET_PIXELU +MAX_SLOUPCU); i+= 2) {
+		obrazovka[i		] = ' ';
+		obrazovka[i	+1	] = BARVA_VYCHOZI;
+	}
+
+	clear_obrazovky();
+	kprint("> ");
+}
+
 void clear_obrazovky() {
 	uint8_t *obrazovka = VIDEO_ADRESA;
 
-	for (uint16_t i=0; i < POCET_PIXELU; i++) {
+	for (uint16_t i = 0; i < POCET_PIXELU; i++) {
 		obrazovka[(2* i)	] = ' ';
 		obrazovka[(2* i) +1	] = BARVA_VYCHOZI;
 	}

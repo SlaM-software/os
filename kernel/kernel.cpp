@@ -1,14 +1,15 @@
 #include "../kernel/kernel.hpp"
 
 extern "C" void kernel_main() {
-	char str[] = "> ";
+	init_obrazovky();
 
+/*	char str[] = "> ";
 	clear_obrazovky();
-
+	kprint(str);
+*/
 	isr_install();
 	irq_install();
 
-	kprint(str);
 
 	uint8_t data_1[512] = {};
 	disk_precist_sektor(1, data_1);
@@ -18,6 +19,14 @@ extern "C" void kernel_main() {
 
 	disk_zapsat_sektor(1, data_1);
 
+/*	kprint("test");
+	disk_precist_sektor(0, data_1);
+	for (uint8_t data : data_1) {
+		kprint(i2a(data));
+		kprint(' ');
+	}
+	kprint('\n');
+*/
 /*	kprint(string.str());
 	kprint('\n');
 	string.push_back('1');
