@@ -14,9 +14,9 @@ KERNEL_OFFSET equ 0x1000
 	jmp $ ; ---- sem by se program nemel dostat
 
 BOOT_DRIVE: db 0
-INFO_REAL_MODE: db "Started in 16-bit real mode.\n", 0
-INFO_PROTECT_MODE: db "Landed in 32-bit protect mode.", 0
-INFO_KERNEL_LOAD: db "Loading kernel into memory.\n", 0
+INFO_REAL_MODE: db "Started in 16-bit real mode...\n", 0
+INFO_PROTECT_MODE: db "Landed in 32-bit protect mode...", 0
+INFO_KERNEL_LOAD: db "Loading kernel into memory...\n", 0
 
 %include "boot/disk16.asm"
 %include "boot/print16.asm"
@@ -31,8 +31,10 @@ load_kernel:
 	mov bx, INFO_KERNEL_LOAD
 	call print16
 
+	xor ax, ax
+	mov es, ax
 	mov bx, KERNEL_OFFSET
-	mov dh, 0x20 ; == 32 sektoru
+	mov dh, 40	; == 40 sektoru
 	mov dl, [BOOT_DRIVE]
 	call disk_load
 	ret
@@ -46,9 +48,11 @@ BEGIN_PM:
 
 	jmp $
 
-times 503 - ($ - $$) db 0
+times 504 - ($ - $$) db 0
 db 0xeb
 db 0xfe
-db "SlaM"
+db "S"
+db 0x1a
+db "M"
 db 0xF5
 dw 0xaa55

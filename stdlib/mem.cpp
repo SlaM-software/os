@@ -4,7 +4,7 @@
 extern uint32_t _bss_end;
 uint32_t adresa_volne_pameti = (uint32_t)&_bss_end; // (uint32_t)&_kernel_end;
 
-static std::bitset<POCET_ALOKOVATELNYCH_STRAN> allocated_mem;
+// static std::bitset<POCET_ALOKOVATELNYCH_STRAN> allocated_mem;
 
 void init_pamet() {
 //	adresa_volne_pameti = (uint32_t)&_kernel_end;

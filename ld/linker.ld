@@ -4,21 +4,21 @@ SECTIONS {
 	. = 0x00001000; /* to, kde zacina kernel */
 	_kernel_start = .;
 
-	.text : ALIGN(4K) {
+	.text : {
 		*(.text*)
 	}
 
-	.rodata : ALIGN(4K) {
+	.rodata : {
 		*(.rodata*)
 	}
 
-	.data : ALIGN(4K) {
+	.data : {
 		_data_start = .;
 		*(.data*)
 		_data_end = .;
 	}
 
-	.bss : ALIGN(4K) {
+	.bss : {
 		_bss_start = .;
 		*(.bss*)
 		*(COMMON)

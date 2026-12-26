@@ -1,0 +1,43 @@
+; ---- nacte 'dh' sektoru z driveu 'dl' do ES:BX pomoci LBA
+disk_load:
+	pusha
+	xor ax, ax
+	mov ds, ax
+
+	mov si, dap
+
+	; nastaveni bufferu
+	mov [si + 4], bx			; offset
+	mov [si + 6], es			; segment
+	mov dword [si + 8], 2		; bootsect = 0, superblock = 1, kernel = 2
+	mov dword [si + 12], 0
+
+	mov ah, 0x42
+
+.loop:
+	mov word [si + 2], 1	; 1 sektor
+	int 0x13
+	jc .error
+
+	add word [si + 4], 512	; dalsi offset
+	add dword[si + 8], 1	; dalsi LBA
+	dec dh
+	jnz .loop
+
+	popa
+	ret
+
+.error:
+	mov bx, err_msg
+	call print16
+	mov dh, ah
+	call hex_print16
+	jmp $
+
+dap:
+	db 0x10, 0		; velikost, rezervovano
+	dw 1			; pocet sektoru
+	dw 0, 0
+	dq 0
+
+err_msg: db "LBA err ", 0

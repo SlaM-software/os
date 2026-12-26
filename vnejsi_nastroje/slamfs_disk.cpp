@@ -4,7 +4,7 @@
 #include <iomanip>
 #include <vector>
 
-const uint8_t MAGICNUM[9] = {0xeb, 0xfe, 'S', 'l', 'a', 'M', 0xF5, 0x55, 0xaa};
+const uint8_t MAGICNUM[8] = {0xeb, 0xfe, 'S', 0x1a, 'M', 0xF5, 0x55, 0xaa};
 
 #define BLOCK_SIZE 512
 #define BOOTSECT_SIZE BLOCK_SIZE -sizeof(MAGICNUM)

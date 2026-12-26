@@ -16,9 +16,9 @@ HEADERS = $(wildcard kernel/*.h kernel/*.hpp drivery/*.h drivery/*.hpp cpu/*.h c
 OBJ = $(notdir $(ASM_SOURCES:.asm=.o)) $(notdir $(C_SOURCES:.c=.o)) $(notdir $(CXX_SOURCES:.cpp=.o))
 
 # Change this if your cross-compiler is somewhere else
-GXX = /usr/local/i386elfgcc/bin/i386-elf-g++
-GCC = /usr/local/i386elfgcc/bin/i386-elf-gcc
-GDB = /usr/local/i386elfgcc/bin/i386-elf-gdb
+GXX = i386-elf-g++
+GCC = i386-elf-gcc
+GDB = i386-elf-gdb
 # -g: Use debugging symbols in gcc
 CFLAGS = -g -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector -nostartfiles -nodefaultlibs -Wall -Wextra -Werror
 CXXFLAGS = $(CFLAGS)
@@ -52,7 +52,7 @@ kernel.elf: kernel_entry.o ${OBJ}
 
 # Open the connection to qemu and load our kernel-object file with symbols
 d: os-image.bin kernel.elf
-	qemu-system-i386 -S -s -fda bin/os-image.bin -no-reboot -no-shutdown -d int,cpu_reset,guest_errors -D qemu.log &
+	qemu-system-i386 -S -s -drive file=bin/os-image.bin,if=ide,format=raw -no-reboot -no-shutdown -d int,cpu_reset,guest_errors -D qemu.log &
 	${GDB} -ex "target remote localhost:1234" -ex "symbol-file elf/kernel.elf"
 
 # Generic rules for wildcards
