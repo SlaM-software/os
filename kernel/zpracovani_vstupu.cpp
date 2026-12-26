@@ -42,14 +42,11 @@ void zpracovat_vstup_normalni(const uint8_t scancode) {
 	else if (scancode == BACKSPACE_SC) {
 		if (strlen(input_buffer) > 0) {
 			if (mod_klavesy & (1 << L_CTRL)) {
-				int16_t i = strlen(input_buffer) -1;
-				while (input_buffer[i] != ' ' && i > 0) {
-					i--;
-				}
-//				i++;
-//				input_buffer[i] = '\0';
-				kerase_back_at(strlen(input_buffer) -i, -1, -1);
-				input_buffer[i] = '\0';
+				uint8_t n = strlen(input_buffer);
+				do { n--;} while (input_buffer[n -1] != ' ' && n > 0);
+
+				for (uint8_t i = 0; i < (strlen(input_buffer) -n); i++) { kprint('\b');}
+				input_buffer[n] = '\0';
 			}
 			else {
 				pop_back_str(input_buffer);

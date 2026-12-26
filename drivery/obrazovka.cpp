@@ -43,23 +43,21 @@ uint16_t kprint_at(const char ch, int8_t radek, int8_t sloupec, const uint8_t at
 		offset = get_offset(radek, sloupec);
 	}
 	else {
-		offset = get_kurzor_offset();
-		radek = get_offset_radek(offset);
-		sloupec = get_offset_sloupec(offset);
+		offset = globalni_offset;
 	}
 
 	if (ch == '\b') {
 		if (offset > 1) {
 			offset -= 2;
-			int8_t radek = get_offset_radek(offset);
-			int8_t sloupec = get_offset_sloupec(offset);
-			print_char(' ', radek, sloupec);
+			print_char(' ', offset, BARVA_VYCHOZI);
 		}
 	}
 	else {
-		offset = print_char(ch, radek, sloupec, (((atribut_h << 4) & 0xff) | atribut_l));
+		offset = print_char(ch, offset, (((atribut_h << 4) & 0xff) | atribut_l));
 	}
 
+	globalni_offset = offset;
+	set_kurzor_offset(globalni_offset);
 	return offset;
 }
 
@@ -73,19 +71,13 @@ void kprint(const char ch, const uint8_t atribut_l, const uint8_t atribut_h) {
 	set_kurzor_offset(globalni_offset);
 }
 
-uint16_t kerase_back_at(uint8_t pocet_znaku, int8_t radek, int8_t sloupec) {
+uint16_t kerase_back_at(uint8_t pocet_znaku, uint16_t offset) {
 //	uint8_t *obrazovka = VIDEO_ADRESA;
-	uint16_t offset;
 
-	if (radek < 0 || sloupec < 0) {
-		offset = get_kurzor_offset();
-	}
-	if (offset > pocet_znaku) {
+	if (offset > (2*pocet_znaku)) {
 		for (; pocet_znaku > 0; pocet_znaku--) {
 			offset -= 2;
-			radek = get_offset_radek(offset);
-			sloupec = get_offset_sloupec(offset);
-			print_char(' ', radek, sloupec);
+			print_char(' ', offset, BARVA_VYCHOZI);
 /*			offset--;
 			obrazovka[offset] = BARVA_VYCHOZI;
 			offset--;
@@ -147,21 +139,6 @@ uint16_t print_char(const char ch, uint16_t offset, const uint8_t atribut) {
 		offset -= (2* MAX_SLOUPCU);
 	}
 
-	return offset;
-}
-
-uint16_t print_char(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut) {
-	uint16_t offset;
-
-	if (radek > 0 && sloupec > 0) {
-		offset = get_offset(radek, sloupec);
-	}
-	else {
-//		offset = get_kurzor_offset();
-		offset = globalni_offset;
-	}
-
-	offset = print_char(ch, offset, atribut);
 	return offset;
 }
 

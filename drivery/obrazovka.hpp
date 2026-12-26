@@ -28,4 +28,4 @@ uint16_t kprint_at(const char *zprava, int8_t radek, int8_t sloupec, const uint8
 uint16_t kprint_at(const char ch, int8_t radek, int8_t sloupec, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
 void kprint(const char *zprava, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
 void kprint(const char ch, const uint8_t atribut_l = BARVA_BILA, const uint8_t atribut_h = BARVA_CERNA);
-uint16_t kerase_back_at(const uint8_t pocet_znaku, int8_t radek, int8_t sloupec);
+uint16_t kerase_back_at(const uint8_t pocet_znaku, uint16_t offset);

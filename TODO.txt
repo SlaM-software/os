@@ -1,3 +1,5 @@
+- prejit z CHS na LBA (v bootsectoru nacitani kernelu do pameti z disku)
+
 - zpravit std::bitset::prvni
 
 - dodelat bitset.h

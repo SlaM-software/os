@@ -11,13 +11,13 @@ extern "C" void kernel_main() {
 	irq_install();
 
 
-/*	uint8_t data_1[512] = {};
+	uint8_t data_1[512] = {};
 	disk_precist_sektor(1, data_1);
 	data_1[0]++;
 
 	kprint_at(i2a(data_1[0]), 0, 72);
 
-	disk_zapsat_sektor(1, data_1); */
+	disk_zapsat_sektor(1, data_1);
 
 /*	kprint("test");
 	disk_precist_sektor(0, data_1);
