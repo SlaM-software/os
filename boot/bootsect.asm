@@ -48,11 +48,6 @@ BEGIN_PM:
 
 	jmp $
 
-times 504 - ($ - $$) db 0
-db 0xeb
-db 0xfe
-db "S"
-db 0x1a
-db "M"
-db 0xF5
-dw 0xaa55
+times 510 - ($ - $$) db 0
+db 0x55
+db 0xaa

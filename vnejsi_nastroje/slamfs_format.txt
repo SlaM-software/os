@@ -1,0 +1,68 @@
+vse je v little endian, pokud neni napsano jinak
+
+------------------------------------------------
+
+BOOTSECTOR (512B):
+	512B	bootsector
+SUPERBLOCK (512B):
+	8B		SlaMFS magicnum:
+					SlaMFS magicnum = {'S', 0x1a, 'M', 0xF5}
+	4B		verze
+					aktualne testovaci verze = 1
+	6B		celkovy pocet bloku
+	6B		pocet inode bloku
+	6B		root inode ID:
+					ID 0 je prvni inode (nejcasteji root inode)
+					ID 0 je LBA pokonci kernelu
+	.
+	. 414B	rezervovano
+	.
+	4B		pocet bootu:
+					pri formatovni = 0
+	32B		nazev disku:
+					pokud ma presne 32 znaku, !NENI! NULL terminated
+					pokud je kratsi nez 32 znaku, je NULL terminated
+	32B		CRC32C checksum
+INODE BLOK (512B):
+	512B	Inode (8x po 64B)
+INODE (64B):
+	.
+	. 33B	rezervovano
+	.
+	6B		neprimy ukazatel (ukazatel na blok)
+	6B		velikost v bajtech
+	4B		pripona:
+					pokud ma presne 4 znaky, !NENI! NULL terminated
+					pokud je kratsi nez 4 znaky, je NULL terminated
+	12B		nazev:
+					pokud ma presne 12 znaku, !NENI! NULL terminated
+					pokud je kratsi nez 12 znaku, je NULL terminated
+	2B		opravneni:
+					7b:	rezervovano
+					1b:	vlastnik cteni
+					1b:	vlastnik zapis
+					1b:	vlastnik execute
+					1b:	skupina cteni
+					1b:	skupina zapis
+					1b:	skupina execute
+					1b:	ostatni cteni
+					1b:	ostatni zapis
+					1b:	ostatni execute					
+	1B		validni/typ pole:
+					4b rezervovano
+					3b typ:
+						000 = soubor
+						001 = slozka
+						010 = symlink
+						011	.
+							. = rezervovano
+						111	.
+					1b validni:
+						0 = invalidni
+						1 = validni
+DATA BLOCK (512B) (slozka):
+	2B		rezervovano
+	510B	Inode ID (85x po 6B)
+DATA BLOCK (512B) (soubor):
+	508B	data souboru
+	6B		ukazatel na dalsi data block

@@ -8,3 +8,8 @@
 extern volatile uint64_t cas;
 
 void init_timer(uint32_t frekvence_Hz);
+// void sleep(uint64_t sleep_cas);
+
+static inline uint64_t aktualni_cas() {
+	return *(volatile uint64_t*)&cas;
+}

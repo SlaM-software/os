@@ -9,11 +9,11 @@ vpath %.cpp kernel drivery cpu stdlib
 vpath %.o obj
 
 ASM_SOURCES = $(wildcard kernel/*.asm drivery/*.asm cpu/*.asm)
-C_SOURCES = $(wildcard kernel/*.c drivery/*.c cpu/*.c stdlib/*.c)
-CXX_SOURCES = $(wildcard kernel/*.cpp drivery/*.cpp cpu/*.cpp stdlib/*.cpp)
-HEADERS = $(wildcard kernel/*.h kernel/*.hpp drivery/*.h drivery/*.hpp cpu/*.h cpu/*.hpp)
+C_SOURCES = $(wildcard kernel/*.c drivery/*.c drivery/disk/*.c cpu/*.c stdlib/*.c)
+CXX_SOURCES = $(wildcard kernel/*.cpp drivery/*.cpp drivery/disk/*.cpp cpu/*.cpp stdlib/*.cpp)
+HEADERS = $(wildcard kernel/*.h kernel/*.hpp drivery/*.h drivery/*.hpp drivery/disk/*.h drivery/disk/*.hpp cpu/*.h cpu/*.hpp)
 # Nice syntax for file extension replacement
-OBJ = $(notdir $(ASM_SOURCES:.asm=.o)) $(notdir $(C_SOURCES:.c=.o)) $(notdir $(CXX_SOURCES:.cpp=.o))
+OBJ = $(addprefix obj/,$(ASM_SOURCES:.asm=.o)) $(addprefix obj/,$(C_SOURCES:.c=.o)) $(addprefix obj/,$(CXX_SOURCES:.cpp=.o))
 
 # Change this if your cross-compiler is somewhere else
 GXX = i386-elf-g++
@@ -25,30 +25,40 @@ CXXFLAGS = $(CFLAGS)
 
 # First rule is r by default
 r: os-image.bin
-	qemu-system-i386 -drive file=bin/os-image.bin,if=ide,format=raw -no-reboot -no-shutdown -d int,cpu_reset,guest_errors -D qemu.log
+	qemu-system-i386 -drive file=bin/os-image.bin,if=ide,format=raw -no-reboot -no-shutdown
 
 c:
-	rm -rf bin/*.bin obj/*.o elf/*.elf *.elf rozlozeny_kod/*.elf
+	rm -rf bin/* obj/* elf/*.elf *.elf rozlozeny_kod/*.elf
+	make vn
+	make os-image.bin
 	make r
+
+vn:
+	make -C ./vnejsi_nastroje/ c
 
 s:
 	make c CFLAGS="$(CFLAGS) -O3" CXXFLAGS="$(CFLAGS)"
 
-os-image.bin: bootsect.bin kernel.bin
+os-image.bin: bin/boot/bootsect.bin bin/kernel.bin
 #	cat $(addprefix bin/,$^) > bin/os-image.bin
-	cat bin/bootsect.bin > bin/os-image.bin
+	cat bin/boot/bootsect.bin > bin/os-image.bin
 	dd if=/dev/zero bs=512 count=1 >> bin/os-image.bin
 	cat bin/kernel.bin >> bin/os-image.bin
-	truncate -s 1474560 bin/os-image.bin
+	IMAGE_SIZE=$$(stat -c%s bin/os-image.bin); \
+	PADDED_SIZE=$$(( (IMAGE_SIZE + 511) / 512 * 512 )); \
+	PADDING=$$(( PADDED_SIZE - IMAGE_SIZE )); \
+	dd if=/dev/zero bs=1 count=$$PADDING >> bin/os-image.bin 2>/dev/null; \
+	truncate -s 67108865 bin/os-image.bin; \
+	./vnejsi_nastroje/slamfs_disk $$PADDED_SIZE
 
 # '--oformat binary' deletes all symbols as a collateral, so we don't need
 # to 'strip' them manually on this case
-kernel.bin: kernel_entry.o ${OBJ}
-	i386-elf-ld -o bin/$@ -T ld/linker.ld $(addprefix obj/,$^) --oformat binary
+bin/kernel.bin: obj/kernel_entry.o ${OBJ}
+	i386-elf-ld -o $@ -T ld/linker.ld $^ --oformat binary
 
 # Used for debugging purposes
-kernel.elf: kernel_entry.o ${OBJ}
-	i386-elf-ld -o elf/$@ -T ld/linker.ld $(addprefix obj/,$(notdir $^))
+elf/kernel.elf: obj/kernel_entry.o ${OBJ}
+	i386-elf-ld -o $@ -T ld/linker.ld $^
 
 # Open the connection to qemu and load our kernel-object file with symbols
 d: os-image.bin kernel.elf
@@ -57,17 +67,21 @@ d: os-image.bin kernel.elf
 
 # Generic rules for wildcards
 # To make an object, always compile from its .c
-%.o: %.c ${HEADERS}
-	${GCC} ${CFLAGS} -ffreestanding -c $< -o obj/$@
+obj/%.o: %.c ${HEADERS}
+	@mkdir -p $(dir $@)
+	${GCC} ${CFLAGS} -ffreestanding -c $< -o $@
 
-%.o: %.cpp ${HEADERS}
-	${GXX} ${CXXFLAGS} -ffreestanding -c $< -o obj/$@
+obj/%.o: %.cpp ${HEADERS}
+	@mkdir -p $(dir $@)
+	${GXX} ${CXXFLAGS} -ffreestanding -c $< -o $@
 
-%.o: %.asm
-	nasm $< -f elf -o obj/$@
+obj/%.o: %.asm
+	@mkdir -p $(dir $@)
+	nasm $< -f elf -o $@
 
-%.bin: %.asm
-	nasm $< -f bin -o bin/$@
+bin/%.bin: %.asm
+	@mkdir -p $(dir $@)
+	nasm $< -f bin -o $@
 
 #c:
 #	rm -rf bin/*.bin rozlozeny_kod/*.dis obj/*.o elf/*.elf *.elf

@@ -8,19 +8,17 @@
 
 - opravit argumenty u push_back_ch()
 
-- v drivery/obrazovka.h pouzivst jen offset misto radku a sloupcu tam, kde to neni nutne
+- v drivery/obrazovka.h pouzivat jen offset misto radku a sloupcu tam, kde to neni nutne
 
 - po implementaci stringu fixnout cpu/timer.cpp (a cpu/timer.h)
 
-- overload funkce kprint (atd.) i pro char a string
+- overload funkce kprint (atd.) i pro string
 
 - mod_klavesy bitset misto uint8_t
 
 - udelat pole ukazatelu na funkce sc_zkratka pro ctrl
 
 - po implementaci malloc() pridat if do mem.cpp pro overlaping bloky pameti
-
-- opravit magicnum v mem.cpp (vypocitat behem linkovani)
 
 - filesystem API
 

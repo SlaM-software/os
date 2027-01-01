@@ -3,7 +3,7 @@
 extern uint32_t _kernel_end;
 
 const char prompt[] = "> ";
-const uint128_t cislo = 0x132465798ACBDFE;
+const uint64_t cislo = 0x132465798ACBDFE;
 
 void uzivatelsky_prikaz(char prikaz[]) {
 	if (prikaz[0] == '\0') { goto konec;}
@@ -20,7 +20,12 @@ void uzivatelsky_prikaz(char prikaz[]) {
 	else if (strcmp(prikaz, "cas") == 0) {
 		kprint("runtime: ");
 		kprint(i2a(cas));
-		kprint(" ms");
+//		kprint(" ms\nsleep(2000): ...");
+
+//		sleep(2000);
+
+		kprint("\nruntime: ");
+		kprint(i2a(cas));
 	}
 	else if (strcmp(prikaz, "page") == 0) {
 		uint32_t fyzicka_adresa;
@@ -36,33 +41,16 @@ void uzivatelsky_prikaz(char prikaz[]) {
 //		kprint('\n');
 	}
 	else if (strcmp(prikaz, "bitset") == 0) {
-		std::bitset<12> test_bs(0);
-
-		kprint(i2a(test_bs[0]));
-		kprint('\n');
-
-		test_bs.set(0);
-		kprint(i2a(test_bs[0]));
-		kprint('\n');
-
-		test_bs.flip(1);
-		kprint(i2a(test_bs[1]));
-		kprint('\n');
+		std::bitset<48> test_bs(0);
 
 		for (uint8_t i = 0; i < test_bs.size(); i++) {
 			kprint(i2a(test_bs.at(i)));
 		}
 		kprint('\n');
-
-		uint16_t index = test_bs.prvni(0);
-		kprint(i2a(index));
-		kprint('\n');
-
-		kprint(i2a(test_bs.size()));
 	}
 	else if (strcmp(prikaz, "write") == 0) {
-		uint8_t data_w[512] = {'5'};
-		disk_zapsat_sektor(1, data_w);
+		uint8_t data_w[512] = {'A', 'B', 'C'};
+		disk_zapsat_sektor(2, data_w);
 	}
 	else if (strcmp(prikaz, "read") == 0) {
 		uint8_t data_r[512] = {};
@@ -85,9 +73,9 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		}
 		kprint('\n');
 
-		disk_zapsat_sektor(1, data_w);
+		disk_zapsat_sektor(2, data_w);
 
-		disk_precist_sektor(1, data_r);
+		disk_precist_sektor(2, data_r);
 
 		kprint("prectea data: ");
 		for (uint8_t i = 0; i < 3; i++) {
@@ -99,7 +87,7 @@ void uzivatelsky_prikaz(char prikaz[]) {
 		clear_obrazovky();
 	}
 	else if (strcmp(prikaz, "format_disku") == 0) {
-//		kprint(i2a(disk_format_zjistit()));
+		kprint(i2a(disk_format_zjistit()));
 	}
 	else {
 		kprint("neznamy prikaz: ");

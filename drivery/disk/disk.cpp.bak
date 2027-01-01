@@ -1,12 +1,24 @@
-#include "../drivery/disk.hpp"
+#include "../../drivery/disk/disk.hpp"
 
 // LBA = Logical Block Addressing
 // CHS = Cylinder Head Sector
 // BSY = Busy
 // DRQ = Data ReQuest
 
+/* zjistovani formatu:
+ *		1 = SlaMFS
+ */
+
 void disk_zapsat_sektor(const uint32_t LBA, uint8_t data[]) {
-	while ((port_byte_in(0x1F7) & 0b10000000)) {} // nejvyssi bit je 1 pokud je disk BSY
+	{
+		bool disk_byl_zaneprazdnen = 0;
+		if ((port_byte_in(0x1F7) & 0b10000000)) {
+			disk_byl_zaneprazdnen = 1;
+			kprint_at("DISK BSY", 1, 70);
+		}
+		while ((port_byte_in(0x1F7) & 0b10000000)) {} // nejvyssi bit je 1 pokud je disk BSY
+		if (disk_byl_zaneprazdnen) { kprint_at("        ", 1, 70);}
+	}
 
 	port_byte_out(0x1F6, 0b11100000 | ((LBA >> 24) &0x0F)); /* 11100000 (zprava doleva):
 		0-3. bit: prepise se nejvyssimi bity LBA
@@ -78,25 +90,23 @@ uint8_t* disk_precist_sektor(const uint32_t LBA, uint8_t data[]) {
 }
 
 
-/* uint8_t disk_format_zjistit() {
-	disk_superblock_t superblock;
-	disk_precist_sektor(0, reinterpret_cast<uint8_t*>(&superblock));
-*/
+uint8_t disk_format_zjistit() {
+	uint8_t superblock[DISK_BLOCK_SIZE];
+	disk_precist_sektor(1, reinterpret_cast<uint8_t*>(&superblock));
+
 /*	for (uint16_t i = 0; i < sizeof(superblock); i++) {
 		kprint(hex2a(superblock[i]));
 		kprint(' ');
 	}
 	kprint('\n'); */
 
-/*	{
-		uint8_t i = 0;
-		while ((i < sizeof(SLAMFS_MAGICNUM)) && superblock.magicnum[i] == SLAMFS_MAGICNUM[i]) {
-			i++;
-		}
-		if (i == sizeof(SLAMFS_MAGICNUM)) {
-			return 1;
-		}
+	for (uint8_t i = 0; superblock[(DISK_BLOCK_SIZE -sizeof(SLAMFS_MAGICNUM)) +i] == SLAMFS_MAGICNUM[i];) {
+		i++;
+		if (i == sizeof(SLAMFS_MAGICNUM)) { return 1;}
 	}
+	/*
+	 *	TODO: dalsi formaty (hlavne FAT)
+	 */
 
 	return 0;
-} */
+}
